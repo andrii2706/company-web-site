@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const isPlainObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
@@ -20,42 +21,49 @@ function mergeWithFallback<T>(result: T, fallback: T): T {
   return result;
 }
 
+interface LoadedState<T> {
+  lang: string;
+  data: T;
+  isFallback: boolean;
+}
+
 /**
  * Універсальний хук для завантаження контенту з WordPress.
  *
- * Якщо WP недоступний (наприклад, ще не піднятий локально, або тимчасово впав),
- * компонент не "ламається" — просто показує fallback (той самий текст,
- * що був захардкоджений раніше), щоб сайт завжди залишався робочим.
+ * - Поки дані вантажаться або якщо WP недоступний — показуємо fallback.
+ * - Дані прив'язані до мови: при перемиканні UA/EN React не перемонтовує
+ *   сторінку (маршрути "/" і "/en" рендерять ті самі компоненти), тому хук
+ *   сам перезавантажує контент для нової мови, а до того показує fallback
+ *   цієї мови, а не старі дані іншою мовою.
  */
 export function useWpData<T>(fetcher: () => Promise<T>, fallback: T) {
-  const [data, setData] = useState<T>(fallback);
-  const [loading, setLoading] = useState(true);
-  const [isFallback, setIsFallback] = useState(false);
+  const { lang } = useLanguage();
+  const [loaded, setLoaded] = useState<LoadedState<T> | null>(null);
 
   useEffect(() => {
     let cancelled = false;
 
     fetcher()
       .then((result) => {
-        if (cancelled) return;
-        setData(mergeWithFallback(result, fallback));
-        setIsFallback(false);
+        if (!cancelled) setLoaded({ lang, data: mergeWithFallback(result, fallback), isFallback: false });
       })
       .catch((err) => {
         if (cancelled) return;
-        console.warn("[Pav It] Не вдалося завантажити контент з WordPress, показуємо резервний текст:", err);
-        setData(fallback);
-        setIsFallback(true);
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
+        console.warn("[PAV IT] Не вдалося завантажити контент з WordPress, показуємо резервний текст:", err);
+        setLoaded({ lang, data: fallback, isFallback: true });
       });
 
     return () => {
       cancelled = true;
     };
+    // fetcher і fallback нові на кожному рендері; перезапуск потрібен лише при зміні мови.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [lang]);
 
-  return { data, loading, isFallback };
+  const current = loaded && loaded.lang === lang ? loaded : null;
+  return {
+    data: current ? current.data : fallback,
+    loading: current === null,
+    isFallback: current ? current.isFallback : true,
+  };
 }
