@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useWpData } from "../../hooks/useWpData";
 import { useLanguage } from "../../i18n/LanguageContext";
+import { AnimatedTitle } from "../motion/AnimatedTitle";
 import { getSiteSettings, type WpSiteSettings } from "../../service/wp";
 
 const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
@@ -47,10 +48,8 @@ export function ContactUs() {
   return (
     <>
       <section className="max-w-4xl mx-auto px-6 pt-20 pb-12 text-center">
-        <h1 className="font-display font-normal text-4xl md:text-5xl leading-[1.05] tracking-[-0.5px] mb-6 text-base-content">
-          {settings.contact_title}
-        </h1>
-        <p className="text-base-content/70 text-lg leading-relaxed max-w-xl mx-auto">{settings.contact_subtitle}</p>
+        <AnimatedTitle text={settings.contact_title} className="font-display font-normal text-4xl md:text-5xl leading-[1.05] tracking-[-0.5px] mb-6 text-base-content" />
+        <p className="text-base-content/70 text-lg leading-relaxed max-w-xl mx-auto pav-fade-in" style={{ ["--d" as string]: "0.6s" }}>{settings.contact_subtitle}</p>
       </section>
 
       <section className="max-w-[1180px] mx-auto px-6 pb-24">

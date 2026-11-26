@@ -1,6 +1,11 @@
 import { useLanguage } from "../../i18n/LanguageContext";
 import { useReveal } from "../../hooks/useReveal";
 import { useWpData } from "../../hooks/useWpData";
+import { AnimatedTitle } from "../motion/AnimatedTitle";
+import { BrandMarkHero } from "../motion/BrandMarkHero";
+import { TechMarquee } from "../motion/TechMarquee";
+import { CountUp } from "../motion/CountUp";
+import { spotlight } from "../motion/spotlight";
 import {
   getFeatureCards,
   getSiteSettings,
@@ -280,6 +285,7 @@ const LABELS = {
     workLabel: "Процес",
     contactLabel: "Контакти",
     emailCta: "Написати нам",
+    techLabel: "Технології, з якими працюємо",
     heroCtaGhostAnchor: "#stack",
   },
   en: {
@@ -291,42 +297,10 @@ const LABELS = {
     workLabel: "Process",
     contactLabel: "Contact",
     emailCta: "Email us",
+    techLabel: "Technologies we work with",
     heroCtaGhostAnchor: "#stack",
   },
 };
-
-function HeroVisual() {
-  return (
-    <div className="relative h-[260px] md:h-[460px] order-first md:order-none opacity-50 md:opacity-100" aria-hidden="true">
-      <svg viewBox="0 0 480 460" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-        <g stroke="#c5a059" strokeWidth="1" opacity="0.35">
-          <line x1="60" y1="80" x2="180" y2="150" />
-          <line x1="180" y1="150" x2="140" y2="270" />
-          <line x1="180" y1="150" x2="320" y2="120" />
-          <line x1="320" y1="120" x2="410" y2="220" />
-          <line x1="140" y1="270" x2="260" y2="330" />
-          <line x1="260" y1="330" x2="410" y2="220" />
-          <line x1="260" y1="330" x2="200" y2="420" />
-          <line x1="60" y1="80" x2="140" y2="270" />
-          <line x1="320" y1="120" x2="260" y2="330" />
-        </g>
-        <g fill="#c5a059">
-          <circle cx="60" cy="80" r="4" opacity="0.85" />
-          <circle cx="180" cy="150" r="5.5" opacity="0.9" />
-          <circle cx="320" cy="120" r="4" opacity="0.7" />
-          <circle cx="410" cy="220" r="5" opacity="0.85" />
-          <circle cx="140" cy="270" r="4.5" opacity="0.75" />
-          <circle cx="260" cy="330" r="6" opacity="0.95" />
-          <circle cx="200" cy="420" r="4" opacity="0.6" />
-        </g>
-        <g fill="none" stroke="#c5a059" opacity="0.18" strokeWidth="1">
-          <circle cx="260" cy="330" r="14" />
-          <circle cx="180" cy="150" r="12" />
-        </g>
-      </svg>
-    </div>
-  );
-}
 
 export function PortfolioHome() {
   const { lang, t } = useLanguage();
@@ -343,6 +317,9 @@ export function PortfolioHome() {
   const timelineRef = useReveal<HTMLDivElement>();
   const contactRef = useReveal<HTMLDivElement>();
 
+  // поява підзаголовка й кнопок одразу після останнього слова заголовка
+  const afterTitle = +(0.25 + settings.hero_title.trim().split(/\s+/).length * 0.09 + 0.15).toFixed(2);
+
   const steps = [
     { title: t.steps.step1Title, text: t.steps.step1Desc },
     { title: t.steps.step2Title, text: t.steps.step2Desc },
@@ -357,16 +334,14 @@ export function PortfolioHome() {
       <section className="relative z-[2] min-h-[92vh] flex items-center overflow-hidden">
         <div className="max-w-[1180px] mx-auto px-6 md:px-10 grid md:grid-cols-[1.15fr_0.85fr] gap-10 items-center w-full">
           <div>
-            <div className="pav-eyebrow mb-6">
+            <div className="pav-eyebrow mb-6 pav-fade-in" style={{ ["--d" as string]: "0.1s" }}>
               <span className="dot"></span>
               {settings.hero_badge}
             </div>
-            <h1 className="font-display font-normal leading-[1.08] tracking-[-0.5px] mb-7 text-[clamp(2.4rem,4.6vw,3.9rem)] text-base-content">
-              {settings.hero_title}
-            </h1>
-            <p className="max-w-[480px] text-base-content/70 text-[17.5px] leading-[1.7] mb-10">{settings.hero_subtitle}</p>
-            <div className="flex flex-wrap gap-4 mb-14">
-              <a className="pav-btn pav-btn-primary" href="#contact">
+            <AnimatedTitle text={settings.hero_title} className="font-display font-normal leading-[1.08] tracking-[-0.5px] mb-7 text-[clamp(2.4rem,4.6vw,3.9rem)] text-base-content" />
+            <p className="max-w-[480px] text-base-content/70 text-[17.5px] leading-[1.7] mb-10 pav-fade-in" style={{ ["--d" as string]: `${afterTitle}s` }}>{settings.hero_subtitle}</p>
+            <div className="flex flex-wrap gap-4 mb-14 pav-fade-in" style={{ ["--d" as string]: `${afterTitle + 0.15}s` }}>
+              <a className="pav-btn pav-btn-primary pav-btn-shine" href="#contact">
                 {settings.hero_cta_primary} <span className="pav-btn-arrow">→</span>
               </a>
               <a className="pav-btn pav-btn-ghost" href={l.heroCtaGhostAnchor}>
@@ -375,9 +350,12 @@ export function PortfolioHome() {
             </div>
           </div>
 
-          <HeroVisual />
+          <BrandMarkHero />
         </div>
       </section>
+
+      {/* ---------- Стрічка технологій ---------- */}
+      <TechMarquee label={l.techLabel} />
 
       {/* ---------- About ---------- */}
       <section id="about" className="relative z-[2] pt-[90px] pb-[130px]">
@@ -386,7 +364,7 @@ export function PortfolioHome() {
             <span className="bar"></span>
             {l.aboutLabel}
           </div>
-          <div ref={aboutRef} className="grid md:grid-cols-2 gap-[60px]">
+          <div ref={aboutRef} className="reveal grid md:grid-cols-2 gap-[60px]">
             <div>
               <h2 className="font-display font-normal text-[clamp(1.9rem,3.4vw,2.6rem)] tracking-[-0.3px] mb-0 text-base-content">
                 {settings.about_title}
@@ -399,7 +377,7 @@ export function PortfolioHome() {
                   <li key={s.id}>
                     <span className="tag">→</span>
                     <span>
-                      <b>{s.value}</b> {s.label}
+                      <b><CountUp value={s.value} /></b> {s.label}
                     </span>
                   </li>
                 ))}
@@ -419,9 +397,9 @@ export function PortfolioHome() {
           <h2 className="font-display font-normal text-[clamp(1.9rem,3.4vw,2.6rem)] tracking-[-0.3px] text-base-content">
             {l.stackTitle}
           </h2>
-          <div ref={stackRef} className="pav-stack-grid mt-[50px]">
+          <div ref={stackRef} className="reveal reveal-stagger pav-stack-grid mt-[50px]">
             {stack.map((group) => (
-              <div key={group.id} className="pav-stack-col">
+              <div key={group.id} className="pav-stack-col pav-spot" onMouseMove={spotlight}>
                 <h4>{group.title}</h4>
                 <ul>
                   {group.featuresList.map((item) => (
@@ -444,7 +422,7 @@ export function PortfolioHome() {
           <h2 className="font-display font-normal text-[clamp(1.9rem,3.4vw,2.6rem)] tracking-[-0.3px] text-base-content">
             {l.expertiseTitle}
           </h2>
-          <div ref={expertiseRef} className="pav-expertise-list mt-[50px]">
+          <div ref={expertiseRef} className="reveal reveal-stagger pav-expertise-list mt-[50px]">
             {expertise.map((row) => (
               <div key={row.id} className="pav-exp-row">
                 <h3>
@@ -469,7 +447,7 @@ export function PortfolioHome() {
             {settings.steps_title}
           </h2>
           <p className="text-base-content/70">{settings.steps_subtitle}</p>
-          <div ref={timelineRef} className="mt-[50px] flex flex-col">
+          <div ref={timelineRef} className="reveal reveal-stagger mt-[50px] flex flex-col">
             {steps.map((step, i) => (
               <div key={step.title} className="pav-t-row">
                 <div className="when">{`0${i + 1}`}</div>
@@ -486,14 +464,14 @@ export function PortfolioHome() {
 
       {/* ---------- Contact ---------- */}
       <section id="contact" className="relative z-[2] py-[130px] text-center">
-        <div ref={contactRef} className="max-w-[640px] mx-auto px-6">
+        <div ref={contactRef} className="reveal max-w-[640px] mx-auto px-6">
           <div className="pav-label mb-6 justify-center">
             <span className="bar"></span>
             {l.contactLabel}
           </div>
           <h2 className="font-display font-normal text-[clamp(2.1rem,5vw,3.5rem)] text-base-content">{settings.contact_title}</h2>
           <p className="text-base-content/70 text-[17px] my-6 mx-auto max-w-[460px]">{settings.contact_subtitle}</p>
-          <a className="pav-btn pav-btn-primary" href={`mailto:${settings.contact_email}`}>
+          <a className="pav-btn pav-btn-primary pav-btn-shine" href={`mailto:${settings.contact_email}`}>
             {l.emailCta} <span className="pav-btn-arrow">→</span>
           </a>
           <div className="flex justify-center gap-8 flex-wrap mt-[50px]">

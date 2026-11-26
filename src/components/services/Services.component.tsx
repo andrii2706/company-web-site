@@ -11,6 +11,9 @@ import {
   type WpSiteSettings,
 } from "../../service/wp";
 import { FeatureIcon, CheckIcon } from "../icons/FeatureIcon";
+import { AnimatedTitle } from "../motion/AnimatedTitle";
+import { Reveal } from "../motion/Reveal";
+import { spotlight } from "../motion/spotlight";
 
 // ---------- Резервний контент (використовується, якщо WordPress тимчасово недоступний) ----------
 
@@ -237,19 +240,17 @@ export function Services() {
   return (
     <>
       <section className="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
-        <h1 className="font-display font-normal text-4xl md:text-5xl leading-[1.05] tracking-[-0.5px] mb-6 text-base-content">
-          {settings.services_title}
-        </h1>
-        <p className="text-base-content/70 text-lg leading-relaxed max-w-2xl mx-auto">
+        <AnimatedTitle text={settings.services_title} className="font-display font-normal text-4xl md:text-5xl leading-[1.05] tracking-[-0.5px] mb-6 text-base-content" />
+        <p className="text-base-content/70 text-lg leading-relaxed max-w-2xl mx-auto pav-fade-in" style={{ ["--d" as string]: "0.9s" }}>
           {settings.services_subtitle}
         </p>
       </section>
 
       <section className="max-w-[1180px] mx-auto px-6 pb-24">
-        <div className="grid md:grid-cols-2 gap-6">
+        <Reveal stagger className="grid md:grid-cols-2 gap-6">
           {features.map((f) => (
-            <div key={f.id} className="bg-base-200 border border-primary/15 rounded-sm p-8 transition-all duration-300 ease-out hover:border-primary/35 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5">
-              <FeatureIcon icon={f.icon} />
+            <div key={f.id} onMouseMove={spotlight} className="pav-spot bg-base-200 border border-primary/15 rounded-sm p-8 transition-all duration-300 ease-out hover:border-primary/35 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5">
+              <span className="pav-ico"><FeatureIcon icon={f.icon} /></span>
               <h3 className="font-display font-semibold text-xl mb-3 text-base-content">
                 {f.title}
               </h3>
@@ -268,11 +269,11 @@ export function Services() {
               )}
             </div>
           ))}
-        </div>
+        </Reveal>
       </section>
 
       <section className="max-w-[1180px] mx-auto px-6 pb-24">
-        <div className="rounded-md bg-base-200 border border-primary/20 px-8 py-14 md:py-16 grid md:grid-cols-[1.4fr_1fr] gap-10 items-center">
+        <Reveal className="rounded-md bg-base-200 border border-primary/20 px-8 py-14 md:py-16 grid md:grid-cols-[1.4fr_1fr] gap-10 items-center">
           <div>
             <h2 className="font-display font-normal text-3xl md:text-4xl text-base-content mb-4">
               {settings.quick_contact_title}
@@ -285,7 +286,7 @@ export function Services() {
           <div className="flex flex-col gap-3">
             <Link
               to={localizePath("/contact-us")}
-              className="pav-btn pav-btn-primary w-full"
+              className="pav-btn pav-btn-primary pav-btn-shine w-full"
             >
               {settings.quick_contact_button}
             </Link>
@@ -300,18 +301,18 @@ export function Services() {
               {settings.contact_email}
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="max-w-3xl mx-auto px-6 py-32">
         <h2 className="font-display font-normal text-3xl md:text-4xl text-center mb-12 text-base-content">
           {settings.faq_title}
         </h2>
-        <div className="space-y-3">
+        <Reveal stagger className="space-y-3">
           {faqs.map((faq) => (
             <FaqItem key={faq.id} question={faq.question} answer={faq.answer} />
           ))}
-        </div>
+        </Reveal>
       </section>
     </>
   );

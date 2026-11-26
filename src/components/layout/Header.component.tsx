@@ -23,7 +23,7 @@ function PavItLogo({ className = "h-11 w-auto" }: { className?: string }) {
 
       {/* Знак: мережа з вузлів */}
       <g>
-        <circle cx="28.00" cy="28.00" r="23.41" fill="none" stroke="#c5a059" strokeOpacity=".7" strokeWidth="0.43"/><polygon points="28.00,13.55 40.51,20.78 40.51,35.22 28.00,42.45 15.49,35.22 15.49,20.78" fill="none" stroke="#c5a059" strokeOpacity=".4" strokeWidth="0.43" strokeLinejoin="round"/><line x1="28.00" y1="28.00" x2="28.00" y2="13.55" stroke="#c5a059" strokeWidth="0.86" strokeLinecap="round"/><line x1="28.00" y1="28.00" x2="40.51" y2="20.78" stroke="#c5a059" strokeWidth="0.86" strokeLinecap="round"/><line x1="28.00" y1="28.00" x2="40.51" y2="35.22" stroke="#c5a059" strokeWidth="0.86" strokeLinecap="round"/><line x1="28.00" y1="28.00" x2="28.00" y2="42.45" stroke="#c5a059" strokeWidth="0.86" strokeLinecap="round"/><line x1="28.00" y1="28.00" x2="15.49" y2="35.22" stroke="#c5a059" strokeWidth="0.86" strokeLinecap="round"/><line x1="28.00" y1="28.00" x2="15.49" y2="20.78" stroke="#c5a059" strokeWidth="0.86" strokeLinecap="round"/><circle cx="28.00" cy="13.55" r="1.46" fill="#c5a059"/><circle cx="40.51" cy="20.78" r="1.46" fill="#c5a059"/><circle cx="40.51" cy="35.22" r="1.46" fill="#c5a059"/><circle cx="28.00" cy="42.45" r="1.46" fill="#c5a059"/><circle cx="15.49" cy="35.22" r="1.46" fill="#c5a059"/><circle cx="15.49" cy="20.78" r="1.46" fill="#c5a059"/><circle cx="28.00" cy="28.00" r="2.11" fill="#e0bd7a"/>
+        <circle cx="28.00" cy="28.00" r="23.41" fill="none" stroke="#c5a059" strokeOpacity=".7" strokeWidth="0.43"/><g className="pav-logo-hex"><polygon points="28.00,13.55 40.51,20.78 40.51,35.22 28.00,42.45 15.49,35.22 15.49,20.78" fill="none" stroke="#c5a059" strokeOpacity=".4" strokeWidth="0.43" strokeLinejoin="round"/><line x1="28.00" y1="28.00" x2="28.00" y2="13.55" stroke="#c5a059" strokeWidth="0.86" strokeLinecap="round"/><line x1="28.00" y1="28.00" x2="40.51" y2="20.78" stroke="#c5a059" strokeWidth="0.86" strokeLinecap="round"/><line x1="28.00" y1="28.00" x2="40.51" y2="35.22" stroke="#c5a059" strokeWidth="0.86" strokeLinecap="round"/><line x1="28.00" y1="28.00" x2="28.00" y2="42.45" stroke="#c5a059" strokeWidth="0.86" strokeLinecap="round"/><line x1="28.00" y1="28.00" x2="15.49" y2="35.22" stroke="#c5a059" strokeWidth="0.86" strokeLinecap="round"/><line x1="28.00" y1="28.00" x2="15.49" y2="20.78" stroke="#c5a059" strokeWidth="0.86" strokeLinecap="round"/><circle cx="28.00" cy="13.55" r="1.46" fill="#c5a059"/><circle cx="40.51" cy="20.78" r="1.46" fill="#c5a059"/><circle cx="40.51" cy="35.22" r="1.46" fill="#c5a059"/><circle cx="28.00" cy="42.45" r="1.46" fill="#c5a059"/><circle cx="15.49" cy="35.22" r="1.46" fill="#c5a059"/><circle cx="15.49" cy="20.78" r="1.46" fill="#c5a059"/></g><circle cx="28.00" cy="28.00" r="2.11" fill="#e0bd7a"/>
       </g>
 
       {/* Напис */}
@@ -63,7 +63,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-base-100/90 backdrop-blur border-b border-primary/15">
       <div className="max-w-[1180px] mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to={localizePath("/")} className="flex items-center">
+        <Link to={localizePath("/")} className="pav-logo flex items-center" aria-label="PAV IT">
           <PavItLogo className="h-11 md:h-12 w-auto" />
         </Link>
 

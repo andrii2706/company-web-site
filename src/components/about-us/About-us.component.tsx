@@ -12,6 +12,10 @@ import {
   type WpTeamMember,
 } from "../../service/wp";
 import { FeatureIcon } from "../icons/FeatureIcon";
+import { AnimatedTitle } from "../motion/AnimatedTitle";
+import { CountUp } from "../motion/CountUp";
+import { Reveal } from "../motion/Reveal";
+import { spotlight } from "../motion/spotlight";
 
 // ---------- Резервний контент (використовується, якщо WordPress тимчасово недоступний) ----------
 
@@ -181,28 +185,26 @@ export function AboutUs() {
   return (
     <>
       <section className="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-medium mb-6">
+        <div className="pav-fade-in inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-medium mb-6">
           {settings.about_badge}
         </div>
-        <h1 className="font-display font-normal text-4xl md:text-5xl leading-[1.05] tracking-[-0.5px] mb-6 text-base-content">
-          {settings.about_title}
-        </h1>
-        <p className="text-base-content/70 text-lg leading-relaxed max-w-2xl mx-auto">{settings.about_intro}</p>
+        <AnimatedTitle text={settings.about_title} className="font-display font-normal text-4xl md:text-5xl leading-[1.05] tracking-[-0.5px] mb-6 text-base-content" />
+        <p className="text-base-content/70 text-lg leading-relaxed max-w-2xl mx-auto pav-fade-in" style={{ ["--d" as string]: "0.9s" }}>{settings.about_intro}</p>
       </section>
 
       <section className="max-w-5xl mx-auto px-6 pb-20">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <Reveal stagger className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {stats.map((stat) => (
             <div key={stat.id} className="bg-base-200 border border-primary/15 rounded-sm p-6 text-center">
-              <p className="font-display text-3xl font-semibold mb-1 text-primary">{stat.value}</p>
+              <p className="font-display text-3xl font-semibold mb-1 text-primary"><CountUp value={stat.value} /></p>
               <p className="text-sm text-muted">{stat.label}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
       </section>
 
       <section className="bg-base-200/40 border-y border-primary/15">
-        <div className="max-w-5xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-12 items-center">
+        <Reveal className="max-w-5xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="font-display font-normal text-3xl md:text-4xl mb-5 text-base-content">{settings.story_title}</h2>
             <div className="space-y-4 text-base-content/70 leading-relaxed">
@@ -236,7 +238,7 @@ export function AboutUs() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="max-w-[1180px] mx-auto px-6 py-32">
@@ -244,15 +246,15 @@ export function AboutUs() {
           <h2 className="font-display font-normal text-3xl md:text-4xl mb-4 text-base-content">{settings.principles_title}</h2>
           <p className="text-base-content/70">{settings.principles_subtitle}</p>
         </div>
-        <div className="grid md:grid-cols-3 gap-6">
+        <Reveal stagger className="grid md:grid-cols-3 gap-6">
           {principles.map((p) => (
-            <div key={p.id} className="bg-base-200 border border-primary/15 rounded-sm p-7 transition-all duration-300 ease-out hover:border-primary/35 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5">
-              <FeatureIcon icon={p.icon} size="sm" />
+            <div key={p.id} onMouseMove={spotlight} className="pav-spot bg-base-200 border border-primary/15 rounded-sm p-7 transition-all duration-300 ease-out hover:border-primary/35 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5">
+              <span className="pav-ico"><FeatureIcon icon={p.icon} size="sm" /></span>
               <h3 className="font-display font-semibold text-lg mb-2 text-base-content">{p.title}</h3>
               <p className="text-base-content/60 text-sm leading-relaxed">{p.description}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
       </section>
 
       <section className="bg-base-200/40 border-y border-primary/15">
@@ -261,7 +263,7 @@ export function AboutUs() {
             <h2 className="font-display font-normal text-3xl md:text-4xl mb-4 text-base-content">{settings.team_title}</h2>
             <p className="text-base-content/70">{settings.team_subtitle}</p>
           </div>
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+          <Reveal stagger className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
             {team.map((member) => (
               <div key={member.id} className="text-center">
                 <div
@@ -272,7 +274,7 @@ export function AboutUs() {
                 <p className="text-xs text-muted">{member.role}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -282,7 +284,7 @@ export function AboutUs() {
             {settings.join_title}
           </h2>
           <p className="text-muted mb-8 max-w-md mx-auto">{settings.join_subtitle}</p>
-          <Link to={localizePath("/contact-us")} className="pav-btn pav-btn-primary">
+          <Link to={localizePath("/contact-us")} className="pav-btn pav-btn-primary pav-btn-shine">
             {settings.join_button}
           </Link>
         </div>
