@@ -4,40 +4,34 @@ import { useLanguage } from "../../i18n/LanguageContext";
 import { getSiteSettings, type WpSiteSettings } from "../../service/wp";
 
 const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
-  uk: {
-    contact_title: "Поговорімо про ваш проєкт",
-    contact_subtitle:
-      "Напишіть кілька слів про команду й задачу — відповідаємо протягом одного робочого дня.",
-    contact_email: "hello@pavit.dev",
-    contact_support_hours: "Пн–Пт, 9:00–18:00 за Києвом",
-    contact_office_city: "Львів, Україна",
-    contact_office_note: "Працюємо віддалено",
-    contact_social_twitter: "#",
-    contact_social_linkedin: "#",
-    contact_social_github: "#",
-    contact_consent_text:
-      "Погоджуюсь на обробку персональних даних відповідно до політики конфіденційності Pav It.",
-    contact_success_title: "Повідомлення надіслано",
-    contact_success_text:
-      "Дякуємо за звернення. Команда відповість на вказану пошту протягом одного робочого дня.",
+  "uk": {
+    "contact_title": "Розкажіть про ваш проєкт",
+    "contact_subtitle": "Опишіть задачу в кількох реченнях: протягом одного робочого дня повернемось з уточнювальними питаннями або першою оцінкою.",
+    "contact_email": "hello@pavit.dev",
+    "contact_support_hours": "Пн–Пт, 9:00–18:00 за Києвом",
+    "contact_office_city": "Львів, Україна",
+    "contact_office_note": "Працюємо віддалено, зустрічі у Львові за домовленістю",
+    "contact_social_twitter": "#",
+    "contact_social_linkedin": "#",
+    "contact_social_github": "#",
+    "contact_consent_text": "Погоджуюсь на обробку моїх персональних даних, щоб отримати відповідь на звернення.",
+    "contact_success_title": "Дякуємо, повідомлення надіслано",
+    "contact_success_text": "Відповімо на вказану пошту протягом одного робочого дня. Якщо питання термінове, напишіть нам у LinkedIn."
   },
-  en: {
-    contact_title: "Let's talk about your project",
-    contact_subtitle:
-      "Write a few words about your team and the task — we reply within one business day.",
-    contact_email: "hello@pavit.dev",
-    contact_support_hours: "Mon–Fri, 9:00–18:00 Kyiv time",
-    contact_office_city: "Lviv, Ukraine",
-    contact_office_note: "We work remotely",
-    contact_social_twitter: "#",
-    contact_social_linkedin: "#",
-    contact_social_github: "#",
-    contact_consent_text:
-      "I agree to the processing of personal data in accordance with Pav It's privacy policy.",
-    contact_success_title: "Message sent",
-    contact_success_text:
-      "Thanks for reaching out. Our team will reply to your email within one business day.",
-  },
+  "en": {
+    "contact_title": "Tell us about your project",
+    "contact_subtitle": "Describe your task in a few sentences: within one business day we'll come back with questions or a first estimate.",
+    "contact_email": "hello@pavit.dev",
+    "contact_support_hours": "Mon–Fri, 9:00–18:00 Kyiv time",
+    "contact_office_city": "Lviv, Ukraine",
+    "contact_office_note": "Remote-first, meetings in Lviv by arrangement",
+    "contact_social_twitter": "#",
+    "contact_social_linkedin": "#",
+    "contact_social_github": "#",
+    "contact_consent_text": "I agree to the processing of my personal data so that you can reply to my request.",
+    "contact_success_title": "Thank you, your message has been sent",
+    "contact_success_text": "We'll reply to your email within one business day. If it's urgent, message us on LinkedIn."
+  }
 };
 
 export function ContactUs() {

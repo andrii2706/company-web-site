@@ -1,5 +1,25 @@
 import { useEffect, useState } from "react";
 
+const isPlainObject = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+/**
+ * Для текстів сайту (об'єкт) значення з WordPress накладаються поверх fallback:
+ * поле, яке в адмінці порожнє або ще не створене, бере вбудований текст.
+ * Порожній список (записів ще немає) теж лишає вбудований контент.
+ */
+function mergeWithFallback<T>(result: T, fallback: T): T {
+  if (isPlainObject(result) && isPlainObject(fallback)) {
+    const merged: Record<string, unknown> = { ...fallback };
+    for (const [key, value] of Object.entries(result)) {
+      if (typeof value === "string" ? value.trim() !== "" : value != null) merged[key] = value;
+    }
+    return merged as T;
+  }
+  if (Array.isArray(result) && result.length === 0 && Array.isArray(fallback)) return fallback;
+  return result;
+}
+
 /**
  * Універсальний хук для завантаження контенту з WordPress.
  *
@@ -18,7 +38,7 @@ export function useWpData<T>(fetcher: () => Promise<T>, fallback: T) {
     fetcher()
       .then((result) => {
         if (cancelled) return;
-        setData(result);
+        setData(mergeWithFallback(result, fallback));
         setIsFallback(false);
       })
       .catch((err) => {

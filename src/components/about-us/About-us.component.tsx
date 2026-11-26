@@ -16,131 +16,159 @@ import { FeatureIcon } from "../icons/FeatureIcon";
 // ---------- Резервний контент (використовується, якщо WordPress тимчасово недоступний) ----------
 
 const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
-  uk: {
-    about_badge: "Заснована у 2021 році",
-    about_title: "Ми будуємо інструменти, якими самі хочемо користуватись",
-    about_intro:
-      "Pav It з'явився з власної фрустрації: команда з трьох розробників витрачала більше часу на налаштування інфраструктури, ніж на сам продукт. Зараз нам довіряють понад 400 команд по всьому світу.",
-    story_title: "Як усе починалось",
-    story_p1:
-      "Троє інженерів зустрілись на проєкті для фінтех-стартапу й помітили одну й ту саму проблему: кожен новий сервіс вимагав тижні на налаштування деплою, моніторингу й доступів.",
-    story_p2:
-      "Вони почали будувати внутрішній інструмент для власної команди — без зайвих абстракцій, з фокусом на швидкість. За рік ним зацікавились ще п'ять компаній зі схожими болями.",
-    story_p3:
-      "Сьогодні Pav It — окрема команда з 38 людей, що працює повністю віддалено з фокусом на надійність і простоту інтерфейсу.",
-    principles_title: "Принципи, якими керуємось",
-    principles_subtitle: "Не лозунги на стіні, а реальні рішення, які впливають на продукт щодня.",
-    team_title: "Люди за продуктом",
-    team_subtitle: "Невелика команда, що цінує прямий зв'язок з користувачами.",
-    join_title: "Хочете приєднатись до команди?",
-    join_subtitle: "Ми завжди шукаємо людей, яким не байдуже до деталей.",
-    join_button: "Зв'язатись з нами",
+  "uk": {
+    "about_badge": "Комерційна розробка з 2021 року",
+    "about_title": "Досвід enterprise-проєктів для бізнесу будь-якого розміру",
+    "about_intro": "За нами 5+ років комерційної розробки: платформи пошуку й контенту, системи обліку робочого часу, клієнтські платформи з мікросервісною архітектурою, корпоративні сайти на WordPress і HubSpot. Ми не лише закриваємо задачі: продумуємо архітектуру, чесно оцінюємо терміни й документуємо рішення, щоб продукт легко розвивався після запуску.",
+    "story_title": "Як з'явилась PAV IT",
+    "story_p1": "Засновник PAV IT Андрій Паславський з 2021 року розробляє комерційні продукти в львівських IT-компаніях wwWestSolution і Sombra: пошукові платформи, системи обліку часу, клієнтські платформи з мікросервісною архітектурою, корпоративні сайти.",
+    "story_p2": "На цих проєктах стало видно: бізнесу часто бракує не розробників, а команди, яка відповідає за результат цілком: від оцінки й архітектури до документації та підтримки після запуску.",
+    "story_p3": "Так у 2026 році з'явилась PAV IT: невелика команда розробників і бізнес-аналітика, що працює напряму з клієнтами. Ми беремо проєкти, які можемо зробити добре, і лишаємось поруч після релізу.",
+    "principles_title": "Принципи, якими керуємось",
+    "principles_subtitle": "Те, що ви помітите з першого дзвінка, а не гасла на сайті.",
+    "team_title": "Команда",
+    "team_subtitle": "Невелика команда: ви спілкуєтесь напряму з тими, хто пише код.",
+    "join_title": "Хочете працювати з нами?",
+    "join_subtitle": "Шукаємо розробників і дизайнерів, яким не байдуже до деталей. Надішліть резюме або посилання на портфоліо.",
+    "join_button": "Написати нам"
   },
-  en: {
-    about_badge: "Founded in 2021",
-    about_title: "We build the tools we want to use ourselves",
-    about_intro:
-      "Pav It was born out of our own frustration: a team of three developers spent more time configuring infrastructure than building the product. Today over 400 teams worldwide trust us.",
-    story_title: "How it all started",
-    story_p1:
-      "Three engineers met on a fintech startup project and noticed the same problem: every new service took weeks to configure for deployment, monitoring, and access.",
-    story_p2:
-      "They started building an internal tool for their own team — no unnecessary abstractions, focused on speed. Within a year, five more companies with similar pains were interested.",
-    story_p3:
-      "Today Pav It is a standalone team of 38 people, working fully remotely with a focus on reliability and a simple interface.",
-    principles_title: "The principles we follow",
-    principles_subtitle: "Not slogans on a wall — real decisions that shape the product every day.",
-    team_title: "The people behind the product",
-    team_subtitle: "A small team that values a direct connection with users.",
-    join_title: "Want to join the team?",
-    join_subtitle: "We're always looking for people who care about the details.",
-    join_button: "Get in touch",
-  },
+  "en": {
+    "about_badge": "Building commercial software since 2021",
+    "about_title": "Enterprise experience for businesses of any size",
+    "about_intro": "We bring 5+ years of commercial development: search and content platforms, time-tracking systems, client platforms with a microservice architecture, corporate websites on WordPress and HubSpot. We don't just close tickets: we think through the architecture, give honest estimates and document our decisions, so the product is easy to grow after launch.",
+    "story_title": "How PAV IT started",
+    "story_p1": "Since 2021, PAV IT founder Andrii Paslavskyi has built commercial products at Lviv IT companies wwWestSolution and Sombra: search platforms, time-tracking systems, client platforms with a microservice architecture, corporate websites.",
+    "story_p2": "Those projects made one thing clear: businesses often lack not developers, but a team that owns the whole result, from estimate and architecture to documentation and support after launch.",
+    "story_p3": "That's how PAV IT started in 2026: a small team of developers and a business analyst working directly with clients. We take on projects we can do well, and we stay with you after release.",
+    "principles_title": "Principles we work by",
+    "principles_subtitle": "What you'll notice from the first call, not slogans on a website.",
+    "team_title": "The team",
+    "team_subtitle": "A small team: you talk directly to the people who write the code.",
+    "join_title": "Want to work with us?",
+    "join_subtitle": "We're looking for developers and designers who care about details. Send us your CV or portfolio link.",
+    "join_button": "Write to us"
+  }
 };
 
 const FALLBACK_STATS: Record<"uk" | "en", WpStat[]> = {
-  uk: [
-    { id: 1, value: "2021", label: "Рік заснування" },
-    { id: 2, value: "400+", label: "Команд-клієнтів" },
-    { id: 3, value: "38", label: "Людей у команді" },
-    { id: 4, value: "99.95%", label: "Аптайм платформи" },
+  "uk": [
+    {
+      "id": 1,
+      "value": "5+",
+      "label": "років комерційної розробки"
+    },
+    {
+      "id": 2,
+      "value": "7+",
+      "label": "комерційних проєктів у портфоліо"
+    },
+    {
+      "id": 3,
+      "value": "4",
+      "label": "фреймворки: Angular, React, Next.js, Vue"
+    },
+    {
+      "id": 4,
+      "value": "24 год",
+      "label": "на відповідь на запит"
+    }
   ],
-  en: [
-    { id: 1, value: "2021", label: "Year founded" },
-    { id: 2, value: "400+", label: "Client teams" },
-    { id: 3, value: "38", label: "People on the team" },
-    { id: 4, value: "99.95%", label: "Platform uptime" },
-  ],
+  "en": [
+    {
+      "id": 1,
+      "value": "5+",
+      "label": "years of commercial development"
+    },
+    {
+      "id": 2,
+      "value": "7+",
+      "label": "commercial projects in our portfolio"
+    },
+    {
+      "id": 3,
+      "value": "4",
+      "label": "frameworks: Angular, React, Next.js, Vue"
+    },
+    {
+      "id": 4,
+      "value": "24 h",
+      "label": "to reply to your request"
+    }
+  ]
 };
 
 const FALLBACK_PRINCIPLES: Record<"uk" | "en", WpFeatureCard[]> = {
-  uk: [
+  "uk": [
     {
-      id: 1,
-      title: "Простота понад усе",
-      description: "Якщо функцію не можна пояснити за одне речення — ми переробляємо її, а не документацію.",
-      icon: "grid",
-      page: "about",
-      featuresList: [],
+      "id": 1,
+      "title": "Чесна оцінка",
+      "description": "Називаємо терміни й бюджет до старту і одразу попереджаємо, якщо щось змінюється. Без сюрпризів у рахунку.",
+      "icon": "clock",
+      "page": "about",
+      "featuresList": []
     },
     {
-      id: 2,
-      title: "Швидкість — це повага",
-      description: "Кожна секунда очікування — це секунда чужого робочого часу. Ми ставимось до цього серйозно.",
-      icon: "clock",
-      page: "about",
-      featuresList: [],
+      "id": 2,
+      "title": "Архітектура на виріст",
+      "description": "Пишемо код, який через рік зможе підтримувати інша команда: зрозуміла структура, перевикористовні компоненти, документація.",
+      "icon": "grid",
+      "page": "about",
+      "featuresList": []
     },
     {
-      id: 3,
-      title: "Дані — лише ваші",
-      description: "Ми ніколи не використовуємо клієнтський код чи дані для тренування будь-яких моделей.",
-      icon: "lock",
-      page: "about",
-      featuresList: [],
-    },
+      "id": 3,
+      "title": "Ваш код і дані належать вам",
+      "description": "Репозиторій, доступи й документація належать клієнту. Працюємо за NDA, коли це потрібно.",
+      "icon": "lock",
+      "page": "about",
+      "featuresList": []
+    }
   ],
-  en: [
+  "en": [
     {
-      id: 1,
-      title: "Simplicity above all",
-      description: "If a feature can't be explained in one sentence, we redesign the feature, not the docs.",
-      icon: "grid",
-      page: "about",
-      featuresList: [],
+      "id": 1,
+      "title": "Honest estimates",
+      "description": "We name the timeline and budget before we start and tell you right away if anything changes. No surprises on the invoice.",
+      "icon": "clock",
+      "page": "about",
+      "featuresList": []
     },
     {
-      id: 2,
-      title: "Speed is respect",
-      description: "Every second of waiting is a second of someone else's working time. We take that seriously.",
-      icon: "clock",
-      page: "about",
-      featuresList: [],
+      "id": 2,
+      "title": "Architecture that scales",
+      "description": "We write code another team could maintain a year from now: clear structure, reusable components, documentation.",
+      "icon": "grid",
+      "page": "about",
+      "featuresList": []
     },
     {
-      id: 3,
-      title: "Your data stays yours",
-      description: "We never use customer code or data to train any models.",
-      icon: "lock",
-      page: "about",
-      featuresList: [],
-    },
-  ],
+      "id": 3,
+      "title": "Your code and data stay yours",
+      "description": "The repository, access and documentation belong to the client. We work under NDA when needed.",
+      "icon": "lock",
+      "page": "about",
+      "featuresList": []
+    }
+  ]
 };
 
 const FALLBACK_TEAM: Record<"uk" | "en", WpTeamMember[]> = {
-  uk: [
-    { id: 1, name: "Андрій Коваль", role: "Співзасновник, CEO", color: "#c5a059" },
-    { id: 2, name: "Марія Бойко", role: "Співзасновниця, CTO", color: "#e0bd7a" },
-    { id: 3, name: "Дмитро Сидоренко", role: "Голова продукту", color: "#8f8a7d" },
-    { id: 4, name: "Олена Ткач", role: "Голова партнерств", color: "#c5a059" },
+  "uk": [
+    {
+      "id": 1,
+      "name": "Андрій Паславський",
+      "role": "Засновник, Lead Front-End Developer",
+      "color": "#8A5A2B"
+    }
   ],
-  en: [
-    { id: 1, name: "Andriy Koval", role: "Co-founder, CEO", color: "#c5a059" },
-    { id: 2, name: "Maria Boyko", role: "Co-founder, CTO", color: "#e0bd7a" },
-    { id: 3, name: "Dmytro Sydorenko", role: "Head of Product", color: "#8f8a7d" },
-    { id: 4, name: "Olena Tkach", role: "Head of Partnerships", color: "#c5a059" },
-  ],
+  "en": [
+    {
+      "id": 1,
+      "name": "Andrii Paslavskyi",
+      "role": "Founder, Lead Front-End Developer",
+      "color": "#8A5A2B"
+    }
+  ]
 };
 
 export function AboutUs() {

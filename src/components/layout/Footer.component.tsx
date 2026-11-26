@@ -3,33 +3,35 @@ import { useWpData } from "../../hooks/useWpData";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { getSiteSettings, type WpSiteSettings } from "../../service/wp";
 
-const FALLBACK_SETTINGS: WpSiteSettings = {
-  site_name: "Pav It",
-  footer_tagline: "Платформа для команд, що будують і запускають веб-додатки швидше.",
-  footer_copyright: "© 2026 PAV IT (ПАВ ІТ). Усі права захищено.",
-  contact_email: "hello@pavit.dev",
-  contact_office_city: "Львів, Україна",
+const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
+  uk: {
+    site_name: "PAV IT",
+    footer_tagline: "Сайти, веб-застосунки та автоматизація для бізнесу. Львів, Україна.",
+    footer_copyright: "© 2026 PAV IT (ПАВ ІТ). Усі права захищено.",
+    contact_email: "hello@pavit.dev",
+    contact_office_city: "Львів, Україна",
+  },
+  en: {
+    site_name: "PAV IT",
+    footer_tagline: "Websites, web apps and automation for business. Lviv, Ukraine.",
+    footer_copyright: "© 2026 PAV IT. All rights reserved.",
+    contact_email: "hello@pavit.dev",
+    contact_office_city: "Lviv, Ukraine",
+  },
 };
 
 export function Footer() {
   const { lang, t, localizePath } = useLanguage();
-  const { data: settings } = useWpData(() => getSiteSettings(lang), FALLBACK_SETTINGS);
+  const { data: settings } = useWpData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
 
   return (
     <footer className="border-t border-primary/15">
       <div className="max-w-[1180px] mx-auto px-6 py-12 grid md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-8">
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M2 8C2 4.5 4.5 2 8 2C11.5 2 14 4.5 14 8C14 11.5 11.5 14 8 14"
-                  stroke="#141414"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
+            <svg viewBox="0 0 100 100" className="w-8 h-8 shrink-0" aria-hidden="true">
+              <circle cx="50.00" cy="50.00" r="41.80" fill="none" stroke="#c5a059" strokeOpacity=".7" strokeWidth="1.12"/><polygon points="50.00,24.20 72.34,37.10 72.34,62.90 50.00,75.80 27.66,62.90 27.66,37.10" fill="none" stroke="#c5a059" strokeOpacity=".4" strokeWidth="1.12" strokeLinejoin="round"/><line x1="50.00" y1="50.00" x2="50.00" y2="24.20" stroke="#c5a059" strokeWidth="2.24" strokeLinecap="round"/><line x1="50.00" y1="50.00" x2="72.34" y2="37.10" stroke="#c5a059" strokeWidth="2.24" strokeLinecap="round"/><line x1="50.00" y1="50.00" x2="72.34" y2="62.90" stroke="#c5a059" strokeWidth="2.24" strokeLinecap="round"/><line x1="50.00" y1="50.00" x2="50.00" y2="75.80" stroke="#c5a059" strokeWidth="2.24" strokeLinecap="round"/><line x1="50.00" y1="50.00" x2="27.66" y2="62.90" stroke="#c5a059" strokeWidth="2.24" strokeLinecap="round"/><line x1="50.00" y1="50.00" x2="27.66" y2="37.10" stroke="#c5a059" strokeWidth="2.24" strokeLinecap="round"/><circle cx="50.00" cy="24.20" r="3.20" fill="#c5a059"/><circle cx="72.34" cy="37.10" r="3.20" fill="#c5a059"/><circle cx="72.34" cy="62.90" r="3.20" fill="#c5a059"/><circle cx="50.00" cy="75.80" r="3.20" fill="#c5a059"/><circle cx="27.66" cy="62.90" r="3.20" fill="#c5a059"/><circle cx="27.66" cy="37.10" r="3.20" fill="#c5a059"/><circle cx="50.00" cy="50.00" r="4.64" fill="#e0bd7a"/>
+            </svg>
             <span className="font-display font-semibold text-base-content">{settings.site_name}</span>
           </div>
           <p className="text-sm text-muted max-w-xs">{settings.footer_tagline}</p>
@@ -44,7 +46,7 @@ export function Footer() {
             <Link to={localizePath("/services")} className="block hover:text-primary transition-colors">
               {t.footer.pricing}
             </Link>
-            <Link to={localizePath("/contact-us")} className="block hover:text-primary transition-colors">
+            <Link to={localizePath("/services")} className="block hover:text-primary transition-colors">
               {t.footer.demo}
             </Link>
           </div>
@@ -74,14 +76,6 @@ export function Footer() {
       <div className="border-t border-primary/15">
         <div className="max-w-[1180px] mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
           <span>{settings.footer_copyright}</span>
-          <div className="flex gap-5">
-            <a href="#" className="hover:text-primary transition-colors">
-              {t.footer.privacy}
-            </a>
-            <a href="#" className="hover:text-primary transition-colors">
-              {t.footer.terms}
-            </a>
-          </div>
         </div>
       </div>
     </footer>

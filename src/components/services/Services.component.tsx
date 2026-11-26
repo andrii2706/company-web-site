@@ -15,150 +15,194 @@ import { FeatureIcon, CheckIcon } from "../icons/FeatureIcon";
 // ---------- Резервний контент (використовується, якщо WordPress тимчасово недоступний) ----------
 
 const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
-  uk: {
-    services_title: "Можливості, які закривають весь цикл розробки",
-    services_subtitle:
-      "Від першого компонента до моніторингу в продакшні — кожен інструмент команди в одному місці.",
-    quick_contact_title: "Обговоримо ваш проєкт?",
-    quick_contact_subtitle:
-      "Розкажіть коротко про задачу — відповідаємо протягом одного робочого дня, без типових комерційних пропозицій навмання.",
-    quick_contact_button: "Швидкий зв'язок",
-    contact_email: "hello@pavit.dev",
-    faq_title: "Часті запитання",
+  "uk": {
+    "services_title": "Послуги: від сайту до внутрішньої системи",
+    "services_subtitle": "Беремо проєкт цілком або підсилюємо вашу команду. Оцінку й план робіт ви отримуєте до старту.",
+    "quick_contact_title": "Обговоримо ваш проєкт?",
+    "quick_contact_subtitle": "Розкажіть коротко про задачу: протягом одного робочого дня відповімо з питаннями або орієнтовною оцінкою.",
+    "quick_contact_button": "Написати нам",
+    "contact_email": "hello@pavit.dev",
+    "faq_title": "Часті запитання"
   },
-  en: {
-    services_title: "Capabilities that cover the whole development cycle",
-    services_subtitle:
-      "From the first component to production monitoring — every tool your team needs, in one place.",
-    quick_contact_title: "Let's talk about your project",
-    quick_contact_subtitle:
-      "Tell us briefly about the task — we reply within one business day, no generic sales pitch.",
-    quick_contact_button: "Quick contact",
-    contact_email: "hello@pavit.dev",
-    faq_title: "Frequently asked questions",
-  },
+  "en": {
+    "services_title": "Services: from a website to an internal system",
+    "services_subtitle": "We take on the whole project or strengthen your team. You get an estimate and a work plan before we start.",
+    "quick_contact_title": "Shall we discuss your project?",
+    "quick_contact_subtitle": "Tell us briefly about your task: within one business day we'll reply with questions or a rough estimate.",
+    "quick_contact_button": "Get in touch",
+    "contact_email": "hello@pavit.dev",
+    "faq_title": "Frequently asked questions"
+  }
 };
 
 const FALLBACK_FEATURES: Record<"uk" | "en", WpFeatureCard[]> = {
-  uk: [
+  "uk": [
     {
-      id: 1,
-      title: "Конструктор інтерфейсів",
-      description:
-        "Збирайте сторінки з готових компонентів або підключайте власну дизайн-систему. Зміни видно одразу, без перезбірки проєкту.",
-      icon: "grid",
-      page: "services",
-      featuresList: ["Бібліотека з 200+ компонентів", "Підтримка React, Vue, Svelte", "Експорт у чистий код"],
+      "id": 1,
+      "title": "Сайти та лендінги",
+      "description": "Корпоративні сайти, лендінги й міграція старих сайтів на сучасний стек. Даємо адмінку, в якій ваша команда сама оновлює тексти.",
+      "icon": "grid",
+      "page": "services",
+      "featuresList": [
+        "Next.js, React, WordPress, Strapi",
+        "Адаптивний дизайн і SEO-база",
+        "Адмінка для контенту без програміста"
+      ]
     },
     {
-      id: 2,
-      title: "CI/CD та деплой",
-      description:
-        "Кожен pull request отримує окреме preview-середовище. Продакшн-деплой — одна кнопка, з автоматичним відкатом при помилці.",
-      icon: "cube",
-      page: "services",
-      featuresList: ["Preview-середовище для кожного PR", "Автоматичний відкат при збої", "Нульовий простій при релізі"],
+      "id": 2,
+      "title": "Веб-застосунки та MVP",
+      "description": "Кабінети клієнтів, портали та SaaS-продукти. Починаємо з MVP, щоб швидко перевірити ідею, і розвиваємо продукт далі.",
+      "icon": "cube",
+      "page": "services",
+      "featuresList": [
+        "Angular, React, Vue.js, Next.js",
+        "Node.js, NestJS, REST API",
+        "Ролі, доступи, двофакторний вхід"
+      ]
     },
     {
-      id: 3,
-      title: "Безпека та доступи",
-      description:
-        "Рольова модель доступу для команд будь-якого розміру, журнал дій та шифрування даних на кожному рівні зберігання.",
-      icon: "shield",
-      page: "services",
-      featuresList: ["SSO та двофакторна автентифікація", "Детальний журнал дій", "Шифрування даних у спокої та передачі"],
+      "id": 3,
+      "title": "Автоматизація та інтеграції",
+      "description": "Замінюємо Excel і ручне перенесення даних веб-системами: зв'язуємо CRM, облік і таблиці, налаштовуємо звіти й вбудовуємо AI у рутинні процеси.",
+      "icon": "chart",
+      "page": "services",
+      "featuresList": [
+        "Інтеграції з Salesforce і HubSpot",
+        "Імпорт з 1С/BAS, Google Sheets, Apps Script",
+        "AI-автоматизація рутинних задач"
+      ]
     },
     {
-      id: 4,
-      title: "Моніторинг і аналітика",
-      description:
-        "Дашборди продуктивності, сповіщення про аномалії та трасування запитів — все вже підключено, без зайвої інтеграції.",
-      icon: "chart",
-      page: "services",
-      featuresList: ["Сповіщення в Slack та email", "Трасування запитів у реальному часі", "Історія метрик за 90 днів"],
-    },
+      "id": 4,
+      "title": "Підтримка та розвиток",
+      "description": "Беремо на підтримку існуючі проєкти: аудит коду, виправлення, новий функціонал і технічна документація для майбутніх розробників.",
+      "icon": "shield",
+      "page": "services",
+      "featuresList": [
+        "Аудит і доробка чужого коду",
+        "Міграції на сучасний стек",
+        "Погодинна оплата зі звітом про роботу"
+      ]
+    }
   ],
-  en: [
+  "en": [
     {
-      id: 1,
-      title: "Interface builder",
-      description:
-        "Build pages from ready-made components or plug in your own design system. Changes show up instantly, with no rebuild.",
-      icon: "grid",
-      page: "services",
-      featuresList: ["200+ component library", "Support for React, Vue, Svelte", "Export to clean code"],
+      "id": 1,
+      "title": "Websites and landing pages",
+      "description": "Corporate websites, landing pages and migration of old sites to a modern stack. You get an admin panel where your team updates content without a developer.",
+      "icon": "grid",
+      "page": "services",
+      "featuresList": [
+        "Next.js, React, WordPress, Strapi",
+        "Responsive design and SEO basics",
+        "Content admin without a developer"
+      ]
     },
     {
-      id: 2,
-      title: "CI/CD and deployment",
-      description:
-        "Every pull request gets its own preview environment. Production deploys are one click, with automatic rollback on failure.",
-      icon: "cube",
-      page: "services",
-      featuresList: ["Preview environment for every PR", "Automatic rollback on failure", "Zero downtime releases"],
+      "id": 2,
+      "title": "Web apps and MVPs",
+      "description": "Client portals, dashboards and SaaS products. We start with an MVP to test the idea fast, then grow the product.",
+      "icon": "cube",
+      "page": "services",
+      "featuresList": [
+        "Angular, React, Vue.js, Next.js",
+        "Node.js, NestJS, REST API",
+        "Roles, permissions, two-factor login"
+      ]
     },
     {
-      id: 3,
-      title: "Security and access",
-      description:
-        "A role-based access model for teams of any size, an activity log, and encryption at every storage layer.",
-      icon: "shield",
-      page: "services",
-      featuresList: ["SSO and two-factor authentication", "Detailed activity log", "Encryption at rest and in transit"],
+      "id": 3,
+      "title": "Automation and integrations",
+      "description": "We replace spreadsheets and manual data entry with web systems: we connect CRM, accounting and spreadsheets, set up reports and add AI to routine processes.",
+      "icon": "chart",
+      "page": "services",
+      "featuresList": [
+        "Salesforce and HubSpot integrations",
+        "Imports from 1C/BAS, Google Sheets, Apps Script",
+        "AI automation of routine tasks"
+      ]
     },
     {
-      id: 4,
-      title: "Monitoring and analytics",
-      description:
-        "Performance dashboards, anomaly alerts, and request tracing — already connected, no extra integration needed.",
-      icon: "chart",
-      page: "services",
-      featuresList: ["Slack and email alerts", "Real-time request tracing", "90-day metrics history"],
-    },
-  ],
+      "id": 4,
+      "title": "Support and development",
+      "description": "We take over existing projects: code audit, fixes, new features and technical documentation for future developers.",
+      "icon": "shield",
+      "page": "services",
+      "featuresList": [
+        "Audit and extension of existing code",
+        "Migrations to a modern stack",
+        "Hourly billing with a work report"
+      ]
+    }
+  ]
 };
 
 const FALLBACK_FAQS: Record<"uk" | "en", WpFaqItem[]> = {
-  uk: [
+  "uk": [
     {
-      id: 1,
-      question: "Чи можна перейти на інший тариф пізніше?",
-      answer:
-        "Так, перехід між тарифами доступний у будь-який момент із панелі керування, без втрати даних чи простою проєкту.",
+      "id": 1,
+      "question": "Скільки коштує розробка?",
+      "answer": "Залежить від обсягу. Після короткого брифу даємо оцінку в годинах і фіксований бюджет першого етапу. Підтримку після запуску рахуємо погодинно, зі звітом про виконані роботи."
     },
     {
-      id: 2,
-      question: "Які мови та фреймворки підтримуються?",
-      answer:
-        "Pav It підтримує React, Vue, Svelte та Node.js на бекенді. Підтримку інших мов додаємо за запитами Enterprise-клієнтів.",
+      "id": 2,
+      "question": "Скільки часу займає проєкт?",
+      "answer": "Орієнтовно: лендінг 1–2 тижні, корпоративний сайт 3–6 тижнів, MVP веб-застосунку 6–12 тижнів. Точні терміни фіксуємо в плані робіт після брифу."
     },
     {
-      id: 3,
-      question: "Чи є знижка для команд з відкритим кодом?",
-      answer:
-        "Так, для активних open-source проєктів тариф Бізнес надається безкоштовно. Напишіть нам на пошту з посиланням на репозиторій.",
+      "id": 3,
+      "question": "Чи можете доробити чи підтримувати існуючий проєкт?",
+      "answer": "Так. Спершу робимо аудит коду й описуємо, що є, потім пропонуємо план: виправлення, доробки або поетапну міграцію на сучасний стек."
     },
+    {
+      "id": 4,
+      "question": "На яких технологіях працюєте?",
+      "answer": "Front-end: Angular, React, Next.js, Vue.js, TypeScript, Tailwind CSS. Back-end: Node.js, NestJS, REST API. CMS: WordPress, Strapi. Інтеграції: Salesforce, HubSpot, Google Sheets, 1С/BAS."
+    },
+    {
+      "id": 5,
+      "question": "Як проходить співпраця?",
+      "answer": "Короткий дзвінок, бриф і оцінка, робота спринтами з демо кожні 1–2 тижні, запуск, підтримка. Ви маєте доступ до репозиторію й бачите прогрес з першого тижня."
+    },
+    {
+      "id": 6,
+      "question": "Чи підписуєте NDA і чи працюєте з іноземними клієнтами?",
+      "answer": "Так, підписуємо NDA до обговорення деталей. Працюємо віддалено, спілкуємось українською та англійською."
+    }
   ],
-  en: [
+  "en": [
     {
-      id: 1,
-      question: "Can I switch plans later?",
-      answer:
-        "Yes, switching between plans is available at any time from the control panel, without losing data or any project downtime.",
+      "id": 1,
+      "question": "How much does development cost?",
+      "answer": "It depends on the scope. After a short brief we give an estimate in hours and a fixed budget for the first stage. Support after launch is billed hourly, with a report of the work done."
     },
     {
-      id: 2,
-      question: "Which languages and frameworks are supported?",
-      answer:
-        "Pav It supports React, Vue, Svelte, and Node.js on the backend. We add support for other languages based on Enterprise customer requests.",
+      "id": 2,
+      "question": "How long does a project take?",
+      "answer": "Roughly: a landing page 1–2 weeks, a corporate website 3–6 weeks, a web app MVP 6–12 weeks. We fix the exact timeline in the work plan after the brief."
     },
     {
-      id: 3,
-      question: "Is there a discount for open-source teams?",
-      answer:
-        "Yes, active open-source projects get the Business plan for free. Email us with a link to your repository.",
+      "id": 3,
+      "question": "Can you extend or maintain an existing project?",
+      "answer": "Yes. First we audit the code and document what's there, then propose a plan: fixes, new features or a step-by-step migration to a modern stack."
     },
-  ],
+    {
+      "id": 4,
+      "question": "What technologies do you use?",
+      "answer": "Front-end: Angular, React, Next.js, Vue.js, TypeScript, Tailwind CSS. Back-end: Node.js, NestJS, REST API. CMS: WordPress, Strapi. Integrations: Salesforce, HubSpot, Google Sheets, 1C/BAS."
+    },
+    {
+      "id": 5,
+      "question": "How does working with you look?",
+      "answer": "A short call, a brief and estimate, sprints with a demo every 1–2 weeks, launch, support. You get access to the repository and see progress from the first week."
+    },
+    {
+      "id": 6,
+      "question": "Do you sign NDAs and work with international clients?",
+      "answer": "Yes, we sign an NDA before discussing details. We work remotely and communicate in Ukrainian and English."
+    }
+  ]
 };
 
 function FaqItem({ question, answer }: { question: string; answer: string }) {

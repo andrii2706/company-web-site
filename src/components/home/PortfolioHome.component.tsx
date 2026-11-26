@@ -31,183 +31,243 @@ import {
 // Ті самі значення, що вже задані як fallback на Dashboard / About Us / Contact Us.
 
 const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
-  uk: {
-    hero_badge: "Новий редактор компонентів вже доступний",
-    hero_title: "Збирайте веб-додатки швидше, без боротьби з інфраструктурою",
-    hero_subtitle:
-      "PAV IT (ПАВ ІТ) — агенція веб-розробки: створення сайтів і веб-додатків на Angular, React, Next.js. Дизайн, бекенд та деплой в одному процесі — ви фокусуєтесь на продукті, а не на конфігурації серверів.",
-    hero_cta_primary: "Почати безкоштовно",
-    hero_cta_secondary: "Подивитись можливості",
-    about_title: "Ми будуємо інструменти, якими самі хочемо користуватись",
-    about_intro:
-      "Pav It з'явився з власної фрустрації: команда з трьох розробників витрачала більше часу на налаштування інфраструктури, ніж на сам продукт. Зараз нам довіряють понад 400 команд по всьому світу.",
-    steps_title: "Від ідеї до продакшну за три кроки",
-    steps_subtitle: "Реальний шлях команди, яка щойно підключила Pav It до проєкту.",
-    contact_title: "Поговорімо про ваш проєкт",
-    contact_subtitle: "Напишіть кілька слів про команду й задачу — відповідаємо протягом одного робочого дня.",
-    contact_email: "hello@pavit.dev",
-    contact_social_linkedin: "#",
-    contact_social_github: "#",
+  "uk": {
+    "hero_badge": "Приймаємо нові проєкти",
+    "hero_title": "Розробляємо сайти й веб-застосунки, які працюють на ваш бізнес",
+    "hero_subtitle": "PAV IT (ПАВ ІТ) — команда веб-розробки зі Львова. Створення сайтів, MVP і внутрішніх веб-застосунків на Angular, React, Next.js і Vue.js: від оцінки й дизайну до запуску та підтримки.",
+    "hero_cta_primary": "Обговорити проєкт",
+    "hero_cta_secondary": "Наші послуги",
+    "about_title": "Досвід enterprise-проєктів для бізнесу будь-якого розміру",
+    "about_intro": "За нами 5+ років комерційної розробки: платформи пошуку й контенту, системи обліку робочого часу, клієнтські платформи з мікросервісною архітектурою, корпоративні сайти на WordPress і HubSpot. Ми не лише закриваємо задачі: продумуємо архітектуру, чесно оцінюємо терміни й документуємо рішення, щоб продукт легко розвивався після запуску.",
+    "steps_title": "Як ми працюємо: три кроки до запуску",
+    "steps_subtitle": "Прозорий процес без сюрпризів: ви знаєте, що ми робимо, скільки це триває і скільки коштує.",
+    "contact_title": "Розкажіть про ваш проєкт",
+    "contact_subtitle": "Опишіть задачу в кількох реченнях: протягом одного робочого дня повернемось з уточнювальними питаннями або першою оцінкою.",
+    "contact_email": "hello@pavit.dev",
+    "contact_social_linkedin": "#",
+    "contact_social_github": "#"
   },
-  en: {
-    hero_badge: "New component editor is now available",
-    hero_title: "Build web apps faster, without fighting your infrastructure",
-    hero_subtitle:
-      "PAV IT is a web development agency: websites and web apps with Angular, React and Next.js. Design, backend and deployment in one workflow — you focus on the product, not server configuration.",
-    hero_cta_primary: "Start for free",
-    hero_cta_secondary: "See what's included",
-    about_title: "We build the tools we want to use ourselves",
-    about_intro:
-      "Pav It was born out of our own frustration: a team of three developers spent more time configuring infrastructure than building the product. Today over 400 teams worldwide trust us.",
-    steps_title: "From idea to production in three steps",
-    steps_subtitle: "The real path of a team that just connected Pav It to their project.",
-    contact_title: "Let's talk about your project",
-    contact_subtitle: "Write a few words about your team and the task — we reply within one business day.",
-    contact_email: "hello@pavit.dev",
-    contact_social_linkedin: "#",
-    contact_social_github: "#",
-  },
+  "en": {
+    "hero_badge": "Open for new projects",
+    "hero_title": "Websites and web apps that work for your business",
+    "hero_subtitle": "PAV IT is a web development team from Lviv, Ukraine. We build websites, MVPs and internal web apps with Angular, React, Next.js and Vue.js, from estimate and design to launch and support.",
+    "hero_cta_primary": "Discuss your project",
+    "hero_cta_secondary": "Our services",
+    "about_title": "Enterprise experience for businesses of any size",
+    "about_intro": "We bring 5+ years of commercial development: search and content platforms, time-tracking systems, client platforms with a microservice architecture, corporate websites on WordPress and HubSpot. We don't just close tickets: we think through the architecture, give honest estimates and document our decisions, so the product is easy to grow after launch.",
+    "steps_title": "How we work: three steps to launch",
+    "steps_subtitle": "A transparent process with no surprises: you know what we're doing, how long it takes and what it costs.",
+    "contact_title": "Tell us about your project",
+    "contact_subtitle": "Describe your task in a few sentences: within one business day we'll come back with questions or a first estimate.",
+    "contact_email": "hello@pavit.dev",
+    "contact_social_linkedin": "#",
+    "contact_social_github": "#"
+  }
 };
 
 const FALLBACK_STATS: Record<"uk" | "en", WpStat[]> = {
-  uk: [
-    { id: 1, value: "2021", label: "Рік заснування" },
-    { id: 2, value: "400+", label: "Команд-клієнтів" },
-    { id: 3, value: "38", label: "Людей у команді" },
-    { id: 4, value: "99.95%", label: "Аптайм платформи" },
+  "uk": [
+    {
+      "id": 1,
+      "value": "5+",
+      "label": "років комерційної розробки"
+    },
+    {
+      "id": 2,
+      "value": "7+",
+      "label": "комерційних проєктів у портфоліо"
+    },
+    {
+      "id": 3,
+      "value": "4",
+      "label": "фреймворки: Angular, React, Next.js, Vue"
+    },
+    {
+      "id": 4,
+      "value": "24 год",
+      "label": "на відповідь на запит"
+    }
   ],
-  en: [
-    { id: 1, value: "2021", label: "Year founded" },
-    { id: 2, value: "400+", label: "Client teams" },
-    { id: 3, value: "38", label: "People on the team" },
-    { id: 4, value: "99.95%", label: "Platform uptime" },
-  ],
+  "en": [
+    {
+      "id": 1,
+      "value": "5+",
+      "label": "years of commercial development"
+    },
+    {
+      "id": 2,
+      "value": "7+",
+      "label": "commercial projects in our portfolio"
+    },
+    {
+      "id": 3,
+      "value": "4",
+      "label": "frameworks: Angular, React, Next.js, Vue"
+    },
+    {
+      "id": 4,
+      "value": "24 h",
+      "label": "to reply to your request"
+    }
+  ]
 };
 
 const FALLBACK_EXPERTISE: Record<"uk" | "en", WpFeatureCard[]> = {
-  uk: [
+  "uk": [
     {
-      id: 1,
-      title: "Візуальний редактор",
-      description: "Збирайте інтерфейс з готових компонентів і одразу бачите, як він поводиться з реальними даними.",
-      icon: "grid",
-      page: "dashboard",
-      featuresList: [],
+      "id": 1,
+      "title": "Сайти та лендінги",
+      "description": "Корпоративні сайти, лендінги й промосторінки на Next.js, React або WordPress: швидкі, адаптивні, з SEO-базою і зручною адмінкою для контенту.",
+      "icon": "grid",
+      "page": "dashboard",
+      "featuresList": []
     },
     {
-      id: 2,
-      title: "Автоматичний деплой",
-      description: "Кожен пуш у репозиторій збирається й публікується сам — окреме середовище під кожен pull request.",
-      icon: "cube",
-      page: "dashboard",
-      featuresList: [],
+      "id": 2,
+      "title": "Веб-застосунки та MVP",
+      "description": "Кабінети, портали та SaaS-продукти на Angular, React і Node.js: від першої версії для перевірки ідеї до стабільного продукту.",
+      "icon": "cube",
+      "page": "dashboard",
+      "featuresList": []
     },
     {
-      id: 3,
-      title: "Контроль доступу",
-      description: "Гнучкі ролі для команди й окреме середовище для тестування без ризику для продакшну.",
-      icon: "shield",
-      page: "dashboard",
-      featuresList: [],
-    },
+      "id": 3,
+      "title": "Автоматизація та інтеграції",
+      "description": "Внутрішні системи замість Excel і ручної роботи: інтеграції з CRM, імпорт з 1С/BAS і Google Sheets, звітність, AI у бізнес-процесах.",
+      "icon": "chart",
+      "page": "dashboard",
+      "featuresList": []
+    }
   ],
-  en: [
+  "en": [
     {
-      id: 1,
-      title: "Visual editor",
-      description: "Build interfaces from ready-made components and see instantly how they behave with real data.",
-      icon: "grid",
-      page: "dashboard",
-      featuresList: [],
+      "id": 1,
+      "title": "Websites and landing pages",
+      "description": "Corporate websites, landing pages and promo pages on Next.js, React or WordPress: fast, responsive, SEO-ready, with an easy admin panel for content.",
+      "icon": "grid",
+      "page": "dashboard",
+      "featuresList": []
     },
     {
-      id: 2,
-      title: "Automatic deployment",
-      description: "Every push to the repository builds and ships itself — a separate environment for every pull request.",
-      icon: "cube",
-      page: "dashboard",
-      featuresList: [],
+      "id": 2,
+      "title": "Web apps and MVPs",
+      "description": "Client portals, dashboards and SaaS products on Angular, React and Node.js: from a first version that tests the idea to a stable product.",
+      "icon": "cube",
+      "page": "dashboard",
+      "featuresList": []
     },
     {
-      id: 3,
-      title: "Access control",
-      description: "Flexible roles for your team and a separate environment for testing without risking production.",
-      icon: "shield",
-      page: "dashboard",
-      featuresList: [],
-    },
-  ],
+      "id": 3,
+      "title": "Automation and integrations",
+      "description": "Internal systems that replace spreadsheets and manual work: CRM integrations, imports from 1C/BAS and Google Sheets, reporting, AI in business processes.",
+      "icon": "chart",
+      "page": "dashboard",
+      "featuresList": []
+    }
+  ]
 };
 
 const FALLBACK_STACK: Record<"uk" | "en", WpFeatureCard[]> = {
-  uk: [
+  "uk": [
     {
-      id: 1,
-      title: "Конструктор інтерфейсів",
-      description: "",
-      icon: "grid",
-      page: "services",
-      featuresList: ["Бібліотека з 200+ компонентів", "Підтримка React, Vue, Svelte", "Експорт у чистий код"],
+      "id": 1,
+      "title": "Сайти та лендінги",
+      "description": "Корпоративні сайти, лендінги й міграція старих сайтів на сучасний стек. Даємо адмінку, в якій ваша команда сама оновлює тексти.",
+      "icon": "grid",
+      "page": "services",
+      "featuresList": [
+        "Next.js, React, WordPress, Strapi",
+        "Адаптивний дизайн і SEO-база",
+        "Адмінка для контенту без програміста"
+      ]
     },
     {
-      id: 2,
-      title: "CI/CD та деплой",
-      description: "",
-      icon: "cube",
-      page: "services",
-      featuresList: ["Preview-середовище для кожного PR", "Автоматичний відкат при збої", "Нульовий простій при релізі"],
+      "id": 2,
+      "title": "Веб-застосунки та MVP",
+      "description": "Кабінети клієнтів, портали та SaaS-продукти. Починаємо з MVP, щоб швидко перевірити ідею, і розвиваємо продукт далі.",
+      "icon": "cube",
+      "page": "services",
+      "featuresList": [
+        "Angular, React, Vue.js, Next.js",
+        "Node.js, NestJS, REST API",
+        "Ролі, доступи, двофакторний вхід"
+      ]
     },
     {
-      id: 3,
-      title: "Безпека та доступи",
-      description: "",
-      icon: "shield",
-      page: "services",
-      featuresList: ["SSO та двофакторна автентифікація", "Детальний журнал дій", "Шифрування даних у спокої та передачі"],
+      "id": 3,
+      "title": "Автоматизація та інтеграції",
+      "description": "Замінюємо Excel і ручне перенесення даних веб-системами: зв'язуємо CRM, облік і таблиці, налаштовуємо звіти й вбудовуємо AI у рутинні процеси.",
+      "icon": "chart",
+      "page": "services",
+      "featuresList": [
+        "Інтеграції з Salesforce і HubSpot",
+        "Імпорт з 1С/BAS, Google Sheets, Apps Script",
+        "AI-автоматизація рутинних задач"
+      ]
     },
     {
-      id: 4,
-      title: "Моніторинг і аналітика",
-      description: "",
-      icon: "chart",
-      page: "services",
-      featuresList: ["Сповіщення в Slack та email", "Трасування запитів у реальному часі", "Історія метрик за 90 днів"],
-    },
+      "id": 4,
+      "title": "Підтримка та розвиток",
+      "description": "Беремо на підтримку існуючі проєкти: аудит коду, виправлення, новий функціонал і технічна документація для майбутніх розробників.",
+      "icon": "shield",
+      "page": "services",
+      "featuresList": [
+        "Аудит і доробка чужого коду",
+        "Міграції на сучасний стек",
+        "Погодинна оплата зі звітом про роботу"
+      ]
+    }
   ],
-  en: [
+  "en": [
     {
-      id: 1,
-      title: "Interface builder",
-      description: "",
-      icon: "grid",
-      page: "services",
-      featuresList: ["200+ component library", "Support for React, Vue, Svelte", "Export to clean code"],
+      "id": 1,
+      "title": "Websites and landing pages",
+      "description": "Corporate websites, landing pages and migration of old sites to a modern stack. You get an admin panel where your team updates content without a developer.",
+      "icon": "grid",
+      "page": "services",
+      "featuresList": [
+        "Next.js, React, WordPress, Strapi",
+        "Responsive design and SEO basics",
+        "Content admin without a developer"
+      ]
     },
     {
-      id: 2,
-      title: "CI/CD and deployment",
-      description: "",
-      icon: "cube",
-      page: "services",
-      featuresList: ["Preview environment for every PR", "Automatic rollback on failure", "Zero downtime releases"],
+      "id": 2,
+      "title": "Web apps and MVPs",
+      "description": "Client portals, dashboards and SaaS products. We start with an MVP to test the idea fast, then grow the product.",
+      "icon": "cube",
+      "page": "services",
+      "featuresList": [
+        "Angular, React, Vue.js, Next.js",
+        "Node.js, NestJS, REST API",
+        "Roles, permissions, two-factor login"
+      ]
     },
     {
-      id: 3,
-      title: "Security and access",
-      description: "",
-      icon: "shield",
-      page: "services",
-      featuresList: ["SSO and two-factor authentication", "Detailed activity log", "Encryption at rest and in transit"],
+      "id": 3,
+      "title": "Automation and integrations",
+      "description": "We replace spreadsheets and manual data entry with web systems: we connect CRM, accounting and spreadsheets, set up reports and add AI to routine processes.",
+      "icon": "chart",
+      "page": "services",
+      "featuresList": [
+        "Salesforce and HubSpot integrations",
+        "Imports from 1C/BAS, Google Sheets, Apps Script",
+        "AI automation of routine tasks"
+      ]
     },
     {
-      id: 4,
-      title: "Monitoring and analytics",
-      description: "",
-      icon: "chart",
-      page: "services",
-      featuresList: ["Slack and email alerts", "Real-time request tracing", "90-day metrics history"],
-    },
-  ],
+      "id": 4,
+      "title": "Support and development",
+      "description": "We take over existing projects: code audit, fixes, new features and technical documentation for future developers.",
+      "icon": "shield",
+      "page": "services",
+      "featuresList": [
+        "Audit and extension of existing code",
+        "Migrations to a modern stack",
+        "Hourly billing with a work report"
+      ]
+    }
+  ]
 };
 
 const LABELS = {
