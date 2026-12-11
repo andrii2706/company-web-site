@@ -31,6 +31,9 @@ jobs:
           node-version: 24
 
       - name: Встановити залежності й зібрати React
+        env:
+          # Адреса CMS для сайту (Settings → Secrets and variables → Actions → Variables)
+          VITE_CMS_URL: ${{ vars.VITE_CMS_URL }}
         run: |
           npm ci
           npm audit --omit=dev --audit-level=high

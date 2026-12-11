@@ -7,7 +7,7 @@ export type { Lang, PageKey } from "./seo/meta";
 
 /**
  * Рендерить сторінку в HTML-рядок на етапі білду (без браузера).
- * Дані з WordPress у цей момент не завантажуються — компоненти
+ * Дані з CMS у цей момент не завантажуються — компоненти
  * показують свої вбудовані fallback-тексти, яких достатньо для індексації.
  */
 export async function render(path: string): Promise<string> {

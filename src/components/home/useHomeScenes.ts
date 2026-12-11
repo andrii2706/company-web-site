@@ -7,7 +7,7 @@ import { gsap, prefersReducedMotion, refreshScrollScenes } from "../motion/gsap"
  *  - [data-exp-pin]   «Експертиза» закріплюється, рядки [data-exp-row] підсвічуються по черзі (лише десктоп);
  *  - [data-step-fill] золота лінія процесу доростає до кожного кроку [data-step].
  *
- * rowsCount — кількість рядків експертизи: коли з WordPress приходить інший список, сцени перебудовуються.
+ * rowsCount — кількість рядків експертизи: коли з CMS приходить інший список, сцени перебудовуються.
  */
 export function useHomeScenes(rootRef: RefObject<HTMLElement | null>, rowsCount: number) {
   useLayoutEffect(() => {

@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { useWpData } from "../../hooks/useWpData";
+import { useCmsData } from "../../hooks/useCmsData";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { AnimatedTitle } from "../motion/AnimatedTitle";
-import { getSiteSettings, type WpSiteSettings } from "../../service/wp";
+import { getSiteSettings, type SiteSettings } from "../../service/cms";
 import { safeHref } from "../../service/safeUrl";
 
-const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
+const FALLBACK_SETTINGS: Record<"uk" | "en", SiteSettings> = {
   "uk": {
     "contact_title": "Розкажіть про ваш проєкт",
     "contact_subtitle": "Опишіть задачу в кількох реченнях: протягом одного робочого дня повернемось з уточнювальними питаннями або першою оцінкою.",
@@ -39,7 +39,7 @@ const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
 export function ContactUs() {
   const [submitted, setSubmitted] = useState(false);
   const { lang, t } = useLanguage();
-  const { data: settings } = useWpData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
+  const { data: settings } = useCmsData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

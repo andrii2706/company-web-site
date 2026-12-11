@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Число, що «набігає» від нуля, коли з'являється на екрані (анімація №10).
- * Працює з будь-яким значенням з WordPress: "5+", "24 год", "99.9%".
+ * Працює з будь-яким значенням з CMS: "5+", "24 год", "99.9%".
  * Якщо в значенні немає числа — просто показує його як є.
  */
 export function CountUp({ value, duration = 1600 }: { value: string; duration?: number }) {
@@ -40,7 +40,7 @@ export function CountUp({ value, duration = 1600 }: { value: string; duration?: 
       io.disconnect();
       cancelAnimationFrame(raf);
     };
-    // перезапуск лише коли змінилось саме значення (наприклад, прийшли дані з WP або змінилась мова)
+    // перезапуск лише коли змінилось саме значення (наприклад, прийшли дані з CMS або змінилась мова)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 

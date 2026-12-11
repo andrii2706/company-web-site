@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { useReveal } from "../../hooks/useReveal";
-import { useWpData } from "../../hooks/useWpData";
+import { useCmsData } from "../../hooks/useCmsData";
 import { TechMarquee } from "../motion/TechMarquee";
 import { CountUp } from "../motion/CountUp";
 import { spotlight } from "../motion/spotlight";
@@ -13,16 +13,16 @@ import {
   getFeatureCards,
   getSiteSettings,
   getStats,
-  type WpFeatureCard,
-  type WpSiteSettings,
-  type WpStat,
-} from "../../service/wp";
+  type FeatureCard,
+  type SiteSettings,
+  type Stat,
+} from "../../service/cms";
 
 /**
  * Домашня сторінка за моком «PAV IT — студія розробки»: кінематографічний перший екран,
  * яким керує прокрутка, плавна прокрутка (Lenis), проявлення заголовків з розмиття,
  * закріплена «Експертиза» і лінія процесу, що доростає під час прокрутки.
- * Контент — з WordPress (той самий патерн fallback-даних, що й на інших сторінках):
+ * Контент — з CMS (Strapi, папка cms/; той самий патерн fallback-даних, що й на інших сторінках):
  *
  *  - Hero              → pav-settings (hero_*)
  *  - About / credentials → pav-settings (about_*) + pav-stat
@@ -30,15 +30,15 @@ import {
  *  - Expertise          → pav-feature (page="dashboard", title+description)
  *  - Work               → кроки впровадження (steps_*, ті самі тексти,
  *                          що й на Dashboard — окремого типу запису
- *                          "досвід роботи" в цьому WP немає, бо це не
+ *                          "досвід роботи" в CMS немає, бо це не
  *                          особисте портфоліо, а сайт компанії)
  *  - Contact             → pav-settings (contact_*)
  */
 
-// ---------- Резервний контент (використовується, якщо WordPress тимчасово недоступний) ----------
+// ---------- Резервний контент (використовується, якщо CMS тимчасово недоступна) ----------
 // Ті самі значення, що вже задані як fallback на Dashboard / About Us / Contact Us.
 
-const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
+const FALLBACK_SETTINGS: Record<"uk" | "en", SiteSettings> = {
   "uk": {
     "hero_badge": "Приймаємо нові проєкти",
     "hero_title": "Розробляємо сайти й веб-застосунки, які працюють на ваш бізнес",
@@ -73,7 +73,7 @@ const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
   }
 };
 
-const FALLBACK_STATS: Record<"uk" | "en", WpStat[]> = {
+const FALLBACK_STATS: Record<"uk" | "en", Stat[]> = {
   "uk": [
     {
       "id": 1,
@@ -120,7 +120,7 @@ const FALLBACK_STATS: Record<"uk" | "en", WpStat[]> = {
   ]
 };
 
-const FALLBACK_EXPERTISE: Record<"uk" | "en", WpFeatureCard[]> = {
+const FALLBACK_EXPERTISE: Record<"uk" | "en", FeatureCard[]> = {
   "uk": [
     {
       "id": 1,
@@ -175,7 +175,7 @@ const FALLBACK_EXPERTISE: Record<"uk" | "en", WpFeatureCard[]> = {
   ]
 };
 
-const FALLBACK_STACK: Record<"uk" | "en", WpFeatureCard[]> = {
+const FALLBACK_STACK: Record<"uk" | "en", FeatureCard[]> = {
   "uk": [
     {
       "id": 1,
@@ -309,10 +309,10 @@ export function PortfolioHome() {
   const { lang, t } = useLanguage();
   const l = LABELS[lang];
 
-  const { data: settings } = useWpData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
-  const { data: stats } = useWpData(() => getStats(lang), FALLBACK_STATS[lang]);
-  const { data: expertise } = useWpData(() => getFeatureCards("dashboard", lang), FALLBACK_EXPERTISE[lang]);
-  const { data: stack } = useWpData(() => getFeatureCards("services", lang), FALLBACK_STACK[lang]);
+  const { data: settings } = useCmsData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
+  const { data: stats } = useCmsData(() => getStats(lang), FALLBACK_STATS[lang]);
+  const { data: expertise } = useCmsData(() => getFeatureCards("dashboard", lang), FALLBACK_EXPERTISE[lang]);
+  const { data: stack } = useCmsData(() => getFeatureCards("services", lang), FALLBACK_STACK[lang]);
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const aboutRef = useReveal<HTMLDivElement>();

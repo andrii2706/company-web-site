@@ -5,7 +5,7 @@ const isPlainObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
 /**
- * Для текстів сайту (об'єкт) значення з WordPress накладаються поверх fallback:
+ * Для текстів сайту (об'єкт) значення з CMS накладаються поверх fallback:
  * поле, яке в адмінці порожнє або ще не створене, бере вбудований текст.
  * Порожній список (записів ще немає) теж лишає вбудований контент.
  */
@@ -28,15 +28,15 @@ interface LoadedState<T> {
 }
 
 /**
- * Універсальний хук для завантаження контенту з WordPress.
+ * Універсальний хук для завантаження контенту з CMS.
  *
- * - Поки дані вантажаться або якщо WP недоступний — показуємо fallback.
+ * - Поки дані вантажаться або якщо CMS недоступна — показуємо fallback.
  * - Дані прив'язані до мови: при перемиканні UA/EN React не перемонтовує
  *   сторінку (маршрути "/" і "/en" рендерять ті самі компоненти), тому хук
  *   сам перезавантажує контент для нової мови, а до того показує fallback
  *   цієї мови, а не старі дані іншою мовою.
  */
-export function useWpData<T>(fetcher: () => Promise<T>, fallback: T) {
+export function useCmsData<T>(fetcher: () => Promise<T>, fallback: T) {
   const { lang } = useLanguage();
   const [loaded, setLoaded] = useState<LoadedState<T> | null>(null);
 
@@ -49,7 +49,7 @@ export function useWpData<T>(fetcher: () => Promise<T>, fallback: T) {
       })
       .catch((err) => {
         if (cancelled) return;
-        console.warn("[PAV IT] Не вдалося завантажити контент з WordPress, показуємо резервний текст:", err);
+        console.warn("[PAV IT] Не вдалося завантажити контент з CMS, показуємо резервний текст:", err);
         setLoaded({ lang, data: fallback, isFallback: true });
       });
 

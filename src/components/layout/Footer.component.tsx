@@ -1,9 +1,9 @@
 import { Link } from "react-router";
-import { useWpData } from "../../hooks/useWpData";
+import { useCmsData } from "../../hooks/useCmsData";
 import { useLanguage } from "../../i18n/LanguageContext";
-import { getSiteSettings, type WpSiteSettings } from "../../service/wp";
+import { getSiteSettings, type SiteSettings } from "../../service/cms";
 
-const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
+const FALLBACK_SETTINGS: Record<"uk" | "en", SiteSettings> = {
   uk: {
     site_name: "PAV IT",
     footer_tagline: "Сайти, веб-застосунки та автоматизація для бізнесу. Львів, Україна.",
@@ -22,7 +22,7 @@ const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
 
 export function Footer() {
   const { lang, t, localizePath } = useLanguage();
-  const { data: settings } = useWpData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
+  const { data: settings } = useCmsData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
 
   return (
     <footer className="border-t border-primary/15">

@@ -1,16 +1,16 @@
 import { Link } from "react-router";
-import { useWpData } from "../../hooks/useWpData";
+import { useCmsData } from "../../hooks/useCmsData";
 import { useLanguage } from "../../i18n/LanguageContext";
 import {
   getFeatureCards,
   getSiteSettings,
   getStats,
   getTeam,
-  type WpFeatureCard,
-  type WpSiteSettings,
-  type WpStat,
-  type WpTeamMember,
-} from "../../service/wp";
+  type FeatureCard,
+  type SiteSettings,
+  type Stat,
+  type TeamMember,
+} from "../../service/cms";
 import { FeatureIcon } from "../icons/FeatureIcon";
 import { AnimatedTitle } from "../motion/AnimatedTitle";
 import { CountUp } from "../motion/CountUp";
@@ -18,9 +18,9 @@ import { Reveal } from "../motion/Reveal";
 import { spotlight } from "../motion/spotlight";
 import { safeHexColor } from "../../service/safeUrl";
 
-// ---------- Резервний контент (використовується, якщо WordPress тимчасово недоступний) ----------
+// ---------- Резервний контент (використовується, якщо CMS тимчасово недоступна) ----------
 
-const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
+const FALLBACK_SETTINGS: Record<"uk" | "en", SiteSettings> = {
   "uk": {
     "about_badge": "Комерційна розробка з 2021 року",
     "about_title": "Досвід enterprise-проєктів для бізнесу будь-якого розміру",
@@ -55,7 +55,7 @@ const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
   }
 };
 
-const FALLBACK_STATS: Record<"uk" | "en", WpStat[]> = {
+const FALLBACK_STATS: Record<"uk" | "en", Stat[]> = {
   "uk": [
     {
       "id": 1,
@@ -102,7 +102,7 @@ const FALLBACK_STATS: Record<"uk" | "en", WpStat[]> = {
   ]
 };
 
-const FALLBACK_PRINCIPLES: Record<"uk" | "en", WpFeatureCard[]> = {
+const FALLBACK_PRINCIPLES: Record<"uk" | "en", FeatureCard[]> = {
   "uk": [
     {
       "id": 1,
@@ -157,7 +157,7 @@ const FALLBACK_PRINCIPLES: Record<"uk" | "en", WpFeatureCard[]> = {
   ]
 };
 
-const FALLBACK_TEAM: Record<"uk" | "en", WpTeamMember[]> = {
+const FALLBACK_TEAM: Record<"uk" | "en", TeamMember[]> = {
   "uk": [
     {
       "id": 1,
@@ -178,10 +178,10 @@ const FALLBACK_TEAM: Record<"uk" | "en", WpTeamMember[]> = {
 
 export function AboutUs() {
   const { lang, localizePath } = useLanguage();
-  const { data: settings } = useWpData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
-  const { data: stats } = useWpData(() => getStats(lang), FALLBACK_STATS[lang]);
-  const { data: principles } = useWpData(() => getFeatureCards("about", lang), FALLBACK_PRINCIPLES[lang]);
-  const { data: team } = useWpData(() => getTeam(lang), FALLBACK_TEAM[lang]);
+  const { data: settings } = useCmsData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
+  const { data: stats } = useCmsData(() => getStats(lang), FALLBACK_STATS[lang]);
+  const { data: principles } = useCmsData(() => getFeatureCards("about", lang), FALLBACK_PRINCIPLES[lang]);
+  const { data: team } = useCmsData(() => getTeam(lang), FALLBACK_TEAM[lang]);
 
   return (
     <>

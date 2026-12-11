@@ -1,24 +1,24 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { useWpData } from "../../hooks/useWpData";
+import { useCmsData } from "../../hooks/useCmsData";
 import { useLanguage } from "../../i18n/LanguageContext";
 import {
   getFaqs,
   getFeatureCards,
   getSiteSettings,
-  type WpFaqItem,
-  type WpFeatureCard,
-  type WpSiteSettings,
-} from "../../service/wp";
+  type FaqItem,
+  type FeatureCard,
+  type SiteSettings,
+} from "../../service/cms";
 import { FeatureIcon, CheckIcon } from "../icons/FeatureIcon";
 import { AnimatedTitle } from "../motion/AnimatedTitle";
 import { Reveal } from "../motion/Reveal";
 import { spotlight } from "../motion/spotlight";
 import { mailtoHref } from "../../service/safeUrl";
 
-// ---------- Резервний контент (використовується, якщо WordPress тимчасово недоступний) ----------
+// ---------- Резервний контент (використовується, якщо CMS тимчасово недоступна) ----------
 
-const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
+const FALLBACK_SETTINGS: Record<"uk" | "en", SiteSettings> = {
   "uk": {
     "services_title": "Послуги: від сайту до внутрішньої системи",
     "services_subtitle": "Беремо проєкт цілком або підсилюємо вашу команду. Оцінку й план робіт ви отримуєте до старту.",
@@ -39,7 +39,7 @@ const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
   }
 };
 
-const FALLBACK_FEATURES: Record<"uk" | "en", WpFeatureCard[]> = {
+const FALLBACK_FEATURES: Record<"uk" | "en", FeatureCard[]> = {
   "uk": [
     {
       "id": 1,
@@ -142,7 +142,7 @@ const FALLBACK_FEATURES: Record<"uk" | "en", WpFeatureCard[]> = {
   ]
 };
 
-const FALLBACK_FAQS: Record<"uk" | "en", WpFaqItem[]> = {
+const FALLBACK_FAQS: Record<"uk" | "en", FaqItem[]> = {
   "uk": [
     {
       "id": 1,
@@ -231,12 +231,12 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 
 export function Services() {
   const { lang, localizePath } = useLanguage();
-  const { data: settings } = useWpData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
-  const { data: features } = useWpData(
+  const { data: settings } = useCmsData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
+  const { data: features } = useCmsData(
     () => getFeatureCards("services", lang),
     FALLBACK_FEATURES[lang],
   );
-  const { data: faqs } = useWpData(() => getFaqs(lang), FALLBACK_FAQS[lang]);
+  const { data: faqs } = useCmsData(() => getFaqs(lang), FALLBACK_FAQS[lang]);
 
   return (
     <>
