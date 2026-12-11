@@ -5,25 +5,39 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Токен GitHub у цьому workflow може лише читати код — нічого не змінює в репозиторії.
+permissions:
+  contents: read
+
+# Два деплої одночасно не заливають файли поверх один одного.
+concurrency:
+  group: deploy-infinityfree
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      # Дії закріплені на конкретних комітах (а не на тегах, які можна переписати),
+      # бо цей крок отримує FTP-пароль сайту.
       - name: Отримати код репозиторію
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Встановити Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
 
       - name: Встановити залежності й зібрати React
         run: |
           npm ci
+          npm audit --omit=dev --audit-level=high
           npm run build
 
       - name: Залити React (dist/) у корінь сайту (htdocs)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}

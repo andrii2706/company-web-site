@@ -8,14 +8,14 @@ const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
     site_name: "PAV IT",
     footer_tagline: "Сайти, веб-застосунки та автоматизація для бізнесу. Львів, Україна.",
     footer_copyright: "© 2026 PAV IT (ПАВ ІТ). Усі права захищено.",
-    contact_email: "hello@pavit.dev",
+    contact_email: "pavit202508@gmail.com",
     contact_office_city: "Львів, Україна",
   },
   en: {
     site_name: "PAV IT",
     footer_tagline: "Websites, web apps and automation for business. Lviv, Ukraine.",
     footer_copyright: "© 2026 PAV IT. All rights reserved.",
-    contact_email: "hello@pavit.dev",
+    contact_email: "pavit202508@gmail.com",
     contact_office_city: "Lviv, Ukraine",
   },
 };
@@ -43,11 +43,8 @@ export function Footer() {
             <Link to={localizePath("/services")} className="block hover:text-primary transition-colors">
               {t.footer.features}
             </Link>
-            <Link to={localizePath("/services")} className="block hover:text-primary transition-colors">
+            <Link to={`${localizePath("/")}#work`} className="block hover:text-primary transition-colors">
               {t.footer.pricing}
-            </Link>
-            <Link to={localizePath("/services")} className="block hover:text-primary transition-colors">
-              {t.footer.demo}
             </Link>
           </div>
         </div>

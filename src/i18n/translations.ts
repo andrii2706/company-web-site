@@ -16,7 +16,6 @@ export interface Translations {
     product: string;
     features: string;
     pricing: string;
-    demo: string;
     company: string;
     aboutUs: string;
     contacts: string;
@@ -57,7 +56,6 @@ export const translations: Record<Lang, Translations> = {
       product: "Послуги",
       features: "Що ми робимо",
       pricing: "Як ми працюємо",
-      demo: "Часті запитання",
       company: "Компанія",
       aboutUs: "Про нас",
       contacts: "Контакти",
@@ -101,7 +99,6 @@ export const translations: Record<Lang, Translations> = {
       product: "Services",
       features: "What we do",
       pricing: "How we work",
-      demo: "FAQ",
       company: "Company",
       aboutUs: "About us",
       contacts: "Contact",

@@ -16,6 +16,7 @@ import { AnimatedTitle } from "../motion/AnimatedTitle";
 import { CountUp } from "../motion/CountUp";
 import { Reveal } from "../motion/Reveal";
 import { spotlight } from "../motion/spotlight";
+import { safeHexColor } from "../../service/safeUrl";
 
 // ---------- Резервний контент (використовується, якщо WordPress тимчасово недоступний) ----------
 
@@ -268,7 +269,7 @@ export function AboutUs() {
               <div key={member.id} className="text-center">
                 <div
                   className="w-20 h-20 rounded-full mx-auto mb-4"
-                  style={{ background: member.color }}
+                  style={{ background: safeHexColor(member.color, "#8A5A2B") }}
                 ></div>
                 <p className="font-medium text-sm text-base-content">{member.name}</p>
                 <p className="text-xs text-muted">{member.role}</p>

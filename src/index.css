@@ -326,7 +326,7 @@ h1, h2, h3, .font-display {
 /* ---------- Timeline (experience) ---------- */
 .pav-t-row { display: grid; grid-template-columns: 140px 1px 1fr; gap: 34px; padding: 32px 0; }
 .pav-t-row .when { font-family: var(--font-mono); font-size: 12.5px; color: #8f8a7d; letter-spacing: .5px; padding-top: 4px; }
-.pav-t-row .rail { background: rgba(197,160,89,0.35); position: relative; }
+.pav-t-row .rail { background: rgba(197,160,89,0.22); position: relative; }
 .pav-t-row .rail::before {
   content: ''; position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
   width: 8px; height: 8px; border-radius: 50%; background: #c5a059;
@@ -424,23 +424,6 @@ h1, h2, h3, .font-display {
 .pav-eyebrow .dot { position: relative; }
 .pav-eyebrow .dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #6fbf73; animation: pav-ping 1.8s ease-out infinite; }
 
-/* 03 — знак у hero */
-@keyframes pav-draw { to { stroke-dashoffset: 0; } }
-@keyframes pav-pop { 0% { transform: scale(0); opacity: 0; } 70% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
-@keyframes pav-spin { to { transform: rotate(360deg); } }
-@keyframes pav-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
-@keyframes pav-halo { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(3.8); opacity: 0; } }
-@keyframes pav-floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-.pav-mark-float { animation: pav-floaty 7s ease-in-out infinite; }
-.pav-mark-ring { stroke-dasharray: 1050; stroke-dashoffset: 1050; animation: pav-draw 1.6s .2s cubic-bezier(.6,0,.2,1) forwards; }
-.pav-mark-edge { stroke-dasharray: 620; stroke-dashoffset: 620; animation: pav-draw 1.4s 1.1s ease forwards; }
-.pav-mark-spoke { stroke-dasharray: 103; stroke-dashoffset: 103; animation: pav-draw .7s ease forwards; }
-.pav-mark-node { transform-box: fill-box; transform-origin: center; opacity: 0; animation: pav-pop .5s cubic-bezier(.3,1.6,.5,1) forwards; }
-.pav-mark-core { transform-box: fill-box; transform-origin: center; animation: pav-pop .6s .5s cubic-bezier(.3,1.6,.5,1) both, pav-breathe 3.2s 1.4s ease-in-out infinite; }
-.pav-mark-halo { transform-box: fill-box; transform-origin: center; opacity: 0; animation: pav-halo 2.6s 1.6s ease-out infinite; }
-.pav-mark-spin { transform-origin: 200px 200px; animation: pav-spin 90s linear infinite; }
-.pav-mark-orbit { transform-origin: 200px 200px; animation: pav-spin 9s linear infinite; }
-
 /* 04 — знак у шапці повертається на 60° при наведенні */
 .pav-logo-hex { transform-box: view-box; transform-origin: 28px 28px; transition: transform .7s cubic-bezier(.3,1.4,.5,1); }
 .pav-logo:hover .pav-logo-hex, .pav-logo:focus-visible .pav-logo-hex { transform: rotate(60deg); }
@@ -493,17 +476,53 @@ h1, h2, h3, .font-display {
 
 /* 10 — цифри: компонент CountUp */
 
-/* 11 — шкала процесу «проростає» зверху вниз, крок за кроком */
-.pav-t-row .rail { transform-origin: top; transform: scaleY(0); transition: transform .9s cubic-bezier(.6,0,.2,1); }
-.reveal.in .pav-t-row .rail { transform: scaleY(1); }
-.reveal.in .pav-t-row:nth-child(2) .rail { transition-delay: .35s; }
-.reveal.in .pav-t-row:nth-child(3) .rail { transition-delay: .7s; }
+/* 11 — лінія процесу доростає до кроку під час прокрутки (масштаб задає GSAP, useHomeScenes) */
+.pav-t-row .rail .rail-fill { position: absolute; inset: 0; background: #c5a059; transform-origin: top; }
+
+/* =========================================================================
+   Головна за моком «PAV IT — студія розробки»
+   ========================================================================= */
+html { scroll-padding-top: 84px; }
+
+/* 12 — перший екран-кінокадр: <canvas>, яким керує прокрутка (CinematicHero) */
+.pav-film-wrap { margin-top: -80px; } /* перший екран заходить під напівпрозору шапку, як у моку */
+.pav-film { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: #0d0d0d; }
+.pav-film-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pav-film::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(13,13,13,.9) 0%, rgba(13,13,13,.55) 38%, transparent 65%),
+    linear-gradient(0deg, rgba(13,13,13,.9), transparent 28%);
+}
+.pav-film-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: 80px; }
+.pav-film-hint {
+  position: absolute; left: 50%; bottom: 26px; z-index: 2; transform: translateX(-50%);
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #8f8a7d;
+}
+.pav-film-bar { position: absolute; left: 0; bottom: 0; z-index: 3; width: 100%; height: 1px; background: #c5a059; transform: scaleX(0); transform-origin: left; }
+@media (max-width: 700px) {
+  .pav-film::after { background: linear-gradient(0deg, rgba(13,13,13,.95) 30%, rgba(13,13,13,.5) 70%, rgba(13,13,13,.3)); }
+  .pav-film-content { justify-content: flex-end; padding-bottom: 70px; }
+  .pav-film-hint { display: none; }
+}
+
+/* 13 — «Можливості»: золота лінія зверху колонки при наведенні */
+.pav-stack-col.pav-spot::after {
+  content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: #c5a059;
+  transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.16,1,.3,1);
+}
+.pav-stack-col.pav-spot:hover::after { transform: scaleX(1); }
+
+/* 14 — «Експертиза»: на десктопі секція на весь екран, закріплюється, рядки підсвічуються (GSAP) */
+.pav-exp-scene { padding: clamp(90px, 11vw, 150px) 0; }
+@media (min-width: 781px) {
+  .pav-exp-scene { min-height: 100vh; display: flex; align-items: center; padding: 96px 0 48px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .pav-word, .pav-fade-in, .pav-mark-node, .pav-mark-core { opacity: 1 !important; animation: none !important; transform: none !important; filter: none !important; }
-  .pav-mark-ring, .pav-mark-edge, .pav-mark-spoke { stroke-dashoffset: 0 !important; animation: none !important; }
-  .pav-mark-float, .pav-mark-spin, .pav-mark-orbit, .pav-mark-halo, .pav-marquee-track, .pav-btn-shine::after, .pav-eyebrow .dot::after { animation: none !important; }
-  .pav-mark-halo, .pav-btn-shine::after, .pav-eyebrow .dot::after { display: none; }
-  .reveal-stagger > *, .pav-t-row .rail { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .pav-logo-hex, .pav-spot .pav-ico { transition: none !important; }
+  .pav-word, .pav-fade-in { opacity: 1 !important; animation: none !important; transform: none !important; filter: none !important; }
+  .pav-marquee-track, .pav-btn-shine::after, .pav-eyebrow .dot::after { animation: none !important; }
+  .pav-btn-shine::after, .pav-eyebrow .dot::after, .pav-film-hint, .pav-film-bar { display: none; }
+  .reveal-stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .pav-logo-hex, .pav-spot .pav-ico, .pav-stack-col.pav-spot::after { transition: none !important; }
 }

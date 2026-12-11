@@ -14,6 +14,7 @@ import { FeatureIcon, CheckIcon } from "../icons/FeatureIcon";
 import { AnimatedTitle } from "../motion/AnimatedTitle";
 import { Reveal } from "../motion/Reveal";
 import { spotlight } from "../motion/spotlight";
+import { mailtoHref } from "../../service/safeUrl";
 
 // ---------- Резервний контент (використовується, якщо WordPress тимчасово недоступний) ----------
 
@@ -24,7 +25,7 @@ const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
     "quick_contact_title": "Обговоримо ваш проєкт?",
     "quick_contact_subtitle": "Розкажіть коротко про задачу: протягом одного робочого дня відповімо з питаннями або орієнтовною оцінкою.",
     "quick_contact_button": "Написати нам",
-    "contact_email": "hello@pavit.dev",
+    "contact_email": "pavit202508@gmail.com",
     "faq_title": "Часті запитання"
   },
   "en": {
@@ -33,7 +34,7 @@ const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
     "quick_contact_title": "Shall we discuss your project?",
     "quick_contact_subtitle": "Tell us briefly about your task: within one business day we'll reply with questions or a rough estimate.",
     "quick_contact_button": "Get in touch",
-    "contact_email": "hello@pavit.dev",
+    "contact_email": "pavit202508@gmail.com",
     "faq_title": "Frequently asked questions"
   }
 };
@@ -291,7 +292,7 @@ export function Services() {
               {settings.quick_contact_button}
             </Link>
             <a
-              href={`mailto:${settings.contact_email}`}
+              href={mailtoHref(settings.contact_email)}
               className="pav-btn pav-btn-ghost w-full"
             >
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
