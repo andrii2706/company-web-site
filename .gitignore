@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Змінні оточення: у репозиторій потрапляє лише шаблон
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

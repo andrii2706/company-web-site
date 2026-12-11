@@ -1,8 +1,8 @@
 /**
  * Словник статичних текстів інтерфейсу (навігація, кнопки, підписи форми).
  *
- * Основний маркетинговий контент (заголовки, описи, FAQ, тарифи тощо) живе
- * у WordPress і перекладається там через поле "lang" на кожному записі —
+ * Основний маркетинговий контент (заголовки, описи, FAQ тощо) живе
+ * в CMS (Strapi, папка cms/) і перекладається там (мови uk / en) —
  * цей файл лише для "хрому" сайту, який ніколи не редагує копірайтер
  * через адмінку (лейбли форм, навігація, службові підписи).
  */
@@ -16,7 +16,6 @@ export interface Translations {
     product: string;
     features: string;
     pricing: string;
-    demo: string;
     company: string;
     aboutUs: string;
     contacts: string;
@@ -57,7 +56,6 @@ export const translations: Record<Lang, Translations> = {
       product: "Послуги",
       features: "Що ми робимо",
       pricing: "Як ми працюємо",
-      demo: "Часті запитання",
       company: "Компанія",
       aboutUs: "Про нас",
       contacts: "Контакти",
@@ -101,7 +99,6 @@ export const translations: Record<Lang, Translations> = {
       product: "Services",
       features: "What we do",
       pricing: "How we work",
-      demo: "FAQ",
       company: "Company",
       aboutUs: "About us",
       contacts: "Contact",

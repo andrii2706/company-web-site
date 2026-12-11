@@ -1,25 +1,28 @@
+import { useRef } from "react";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { useReveal } from "../../hooks/useReveal";
-import { useWpData } from "../../hooks/useWpData";
-import { AnimatedTitle } from "../motion/AnimatedTitle";
-import { BrandMarkHero } from "../motion/BrandMarkHero";
+import { useCmsData } from "../../hooks/useCmsData";
 import { TechMarquee } from "../motion/TechMarquee";
 import { CountUp } from "../motion/CountUp";
 import { spotlight } from "../motion/spotlight";
+import { useSmoothScroll } from "../motion/useSmoothScroll";
+import { CinematicHero } from "./CinematicHero";
+import { useHomeScenes } from "./useHomeScenes";
+import { isEmail, safeHref } from "../../service/safeUrl";
 import {
   getFeatureCards,
   getSiteSettings,
   getStats,
-  type WpFeatureCard,
-  type WpSiteSettings,
-  type WpStat,
-} from "../../service/wp";
+  type FeatureCard,
+  type SiteSettings,
+  type Stat,
+} from "../../service/cms";
 
 /**
- * Домашня сторінка — верстка й стилі перенесені 1:1 з референсного
- * сайту-візитки (pav-it-portfolio.html), але контент — реальний контент
- * компанії PAV IT, підключений до WordPress (той самий бекенд/патерн
- * fallback-даних, що й на сторінках Dashboard/About Us/Services):
+ * Домашня сторінка за моком «PAV IT — студія розробки»: кінематографічний перший екран,
+ * яким керує прокрутка, плавна прокрутка (Lenis), проявлення заголовків з розмиття,
+ * закріплена «Експертиза» і лінія процесу, що доростає під час прокрутки.
+ * Контент — з CMS (Strapi, папка cms/; той самий патерн fallback-даних, що й на інших сторінках):
  *
  *  - Hero              → pav-settings (hero_*)
  *  - About / credentials → pav-settings (about_*) + pav-stat
@@ -27,15 +30,15 @@ import {
  *  - Expertise          → pav-feature (page="dashboard", title+description)
  *  - Work               → кроки впровадження (steps_*, ті самі тексти,
  *                          що й на Dashboard — окремого типу запису
- *                          "досвід роботи" в цьому WP немає, бо це не
+ *                          "досвід роботи" в CMS немає, бо це не
  *                          особисте портфоліо, а сайт компанії)
  *  - Contact             → pav-settings (contact_*)
  */
 
-// ---------- Резервний контент (використовується, якщо WordPress тимчасово недоступний) ----------
+// ---------- Резервний контент (використовується, якщо CMS тимчасово недоступна) ----------
 // Ті самі значення, що вже задані як fallback на Dashboard / About Us / Contact Us.
 
-const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
+const FALLBACK_SETTINGS: Record<"uk" | "en", SiteSettings> = {
   "uk": {
     "hero_badge": "Приймаємо нові проєкти",
     "hero_title": "Розробляємо сайти й веб-застосунки, які працюють на ваш бізнес",
@@ -48,8 +51,8 @@ const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
     "steps_subtitle": "Прозорий процес без сюрпризів: ви знаєте, що ми робимо, скільки це триває і скільки коштує.",
     "contact_title": "Розкажіть про ваш проєкт",
     "contact_subtitle": "Опишіть задачу в кількох реченнях: протягом одного робочого дня повернемось з уточнювальними питаннями або першою оцінкою.",
-    "contact_email": "hello@pavit.dev",
-    "contact_social_linkedin": "#",
+    "contact_email": "pavit202508@gmail.com",
+    "contact_social_linkedin": "https://www.linkedin.com/company/pav-it/posts/",
     "contact_social_github": "#"
   },
   "en": {
@@ -64,13 +67,13 @@ const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
     "steps_subtitle": "A transparent process with no surprises: you know what we're doing, how long it takes and what it costs.",
     "contact_title": "Tell us about your project",
     "contact_subtitle": "Describe your task in a few sentences: within one business day we'll come back with questions or a first estimate.",
-    "contact_email": "hello@pavit.dev",
-    "contact_social_linkedin": "#",
+    "contact_email": "pavit202508@gmail.com",
+    "contact_social_linkedin": "https://www.linkedin.com/company/pav-it/posts/",
     "contact_social_github": "#"
   }
 };
 
-const FALLBACK_STATS: Record<"uk" | "en", WpStat[]> = {
+const FALLBACK_STATS: Record<"uk" | "en", Stat[]> = {
   "uk": [
     {
       "id": 1,
@@ -117,7 +120,7 @@ const FALLBACK_STATS: Record<"uk" | "en", WpStat[]> = {
   ]
 };
 
-const FALLBACK_EXPERTISE: Record<"uk" | "en", WpFeatureCard[]> = {
+const FALLBACK_EXPERTISE: Record<"uk" | "en", FeatureCard[]> = {
   "uk": [
     {
       "id": 1,
@@ -172,7 +175,7 @@ const FALLBACK_EXPERTISE: Record<"uk" | "en", WpFeatureCard[]> = {
   ]
 };
 
-const FALLBACK_STACK: Record<"uk" | "en", WpFeatureCard[]> = {
+const FALLBACK_STACK: Record<"uk" | "en", FeatureCard[]> = {
   "uk": [
     {
       "id": 1,
@@ -286,7 +289,7 @@ const LABELS = {
     contactLabel: "Контакти",
     emailCta: "Написати нам",
     techLabel: "Технології, з якими працюємо",
-    heroCtaGhostAnchor: "#stack",
+    scrollHint: "Гортайте",
   },
   en: {
     aboutLabel: "About",
@@ -298,7 +301,7 @@ const LABELS = {
     contactLabel: "Contact",
     emailCta: "Email us",
     techLabel: "Technologies we work with",
-    heroCtaGhostAnchor: "#stack",
+    scrollHint: "Scroll",
   },
 };
 
@@ -306,73 +309,59 @@ export function PortfolioHome() {
   const { lang, t } = useLanguage();
   const l = LABELS[lang];
 
-  const { data: settings } = useWpData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
-  const { data: stats } = useWpData(() => getStats(lang), FALLBACK_STATS[lang]);
-  const { data: expertise } = useWpData(() => getFeatureCards("dashboard", lang), FALLBACK_EXPERTISE[lang]);
-  const { data: stack } = useWpData(() => getFeatureCards("services", lang), FALLBACK_STACK[lang]);
+  const { data: settings } = useCmsData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
+  const { data: stats } = useCmsData(() => getStats(lang), FALLBACK_STATS[lang]);
+  const { data: expertise } = useCmsData(() => getFeatureCards("dashboard", lang), FALLBACK_EXPERTISE[lang]);
+  const { data: stack } = useCmsData(() => getFeatureCards("services", lang), FALLBACK_STACK[lang]);
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const aboutRef = useReveal<HTMLDivElement>();
+  const statsRef = useReveal<HTMLUListElement>();
   const stackRef = useReveal<HTMLDivElement>();
-  const expertiseRef = useReveal<HTMLDivElement>();
   const timelineRef = useReveal<HTMLDivElement>();
-  const contactRef = useReveal<HTMLDivElement>();
 
-  // поява підзаголовка й кнопок одразу після останнього слова заголовка
-  const afterTitle = +(0.25 + settings.hero_title.trim().split(/\s+/).length * 0.09 + 0.15).toFixed(2);
+  useSmoothScroll();
+  useHomeScenes(rootRef, expertise.length);
 
   const steps = [
     { title: t.steps.step1Title, text: t.steps.step1Desc },
     { title: t.steps.step2Title, text: t.steps.step2Desc },
     { title: t.steps.step3Title, text: t.steps.step3Desc },
   ];
+  const email = isEmail(settings.contact_email) ? settings.contact_email.trim() : FALLBACK_SETTINGS[lang].contact_email;
 
   return (
-    <div className="relative">
+    <div ref={rootRef} className="relative">
       <div className="pav-grain"></div>
 
-      {/* ---------- Hero ---------- */}
-      <section className="relative z-[2] min-h-[92vh] flex items-center overflow-hidden">
-        <div className="max-w-[1180px] mx-auto px-6 md:px-10 grid md:grid-cols-[1.15fr_0.85fr] gap-10 items-center w-full">
-          <div>
-            <div className="pav-eyebrow mb-6 pav-fade-in" style={{ ["--d" as string]: "0.1s" }}>
-              <span className="dot"></span>
-              {settings.hero_badge}
-            </div>
-            <AnimatedTitle text={settings.hero_title} className="font-display font-normal leading-[1.08] tracking-[-0.5px] mb-7 text-[clamp(2.4rem,4.6vw,3.9rem)] text-base-content" />
-            <p className="max-w-[480px] text-base-content/70 text-[17.5px] leading-[1.7] mb-10 pav-fade-in" style={{ ["--d" as string]: `${afterTitle}s` }}>{settings.hero_subtitle}</p>
-            <div className="flex flex-wrap gap-4 mb-14 pav-fade-in" style={{ ["--d" as string]: `${afterTitle + 0.15}s` }}>
-              <a className="pav-btn pav-btn-primary pav-btn-shine" href="#contact">
-                {settings.hero_cta_primary} <span className="pav-btn-arrow">→</span>
-              </a>
-              <a className="pav-btn pav-btn-ghost" href={l.heroCtaGhostAnchor}>
-                {settings.hero_cta_secondary}
-              </a>
-            </div>
-          </div>
-
-          <BrandMarkHero />
-        </div>
-      </section>
+      {/* ---------- Перший екран: кінокадр, яким керує прокрутка ---------- */}
+      <CinematicHero
+        badge={settings.hero_badge}
+        title={settings.hero_title}
+        subtitle={settings.hero_subtitle}
+        ctaPrimary={settings.hero_cta_primary}
+        ctaSecondary={settings.hero_cta_secondary}
+        secondaryHref="#stack"
+        scrollHint={l.scrollHint}
+      />
 
       {/* ---------- Стрічка технологій ---------- */}
       <TechMarquee label={l.techLabel} />
 
       {/* ---------- About ---------- */}
-      <section id="about" className="relative z-[2] pt-[90px] pb-[130px]">
+      <section id="about" className="relative z-[2] py-[clamp(90px,11vw,150px)]">
         <div className="max-w-[1180px] mx-auto px-6 md:px-10">
           <div className="pav-label mb-6">
             <span className="bar"></span>
             {l.aboutLabel}
           </div>
-          <div ref={aboutRef} className="reveal grid md:grid-cols-2 gap-[60px]">
-            <div>
-              <h2 className="font-display font-normal text-[clamp(1.9rem,3.4vw,2.6rem)] tracking-[-0.3px] mb-0 text-base-content">
-                {settings.about_title}
-              </h2>
-            </div>
-            <div>
+          <div className="grid md:grid-cols-2 gap-[clamp(32px,6vw,90px)]">
+            <h2 data-rv className="font-display font-light leading-[1.4] text-[clamp(1.9rem,3.2vw,2.9rem)] tracking-[-0.3px] text-base-content">
+              {settings.about_title}
+            </h2>
+            <div ref={aboutRef} className="reveal">
               <p className="text-base-content/70 text-[16.5px] mb-5 max-w-[520px]">{settings.about_intro}</p>
-              <ul className="pav-credentials">
+              <ul ref={statsRef} className="pav-credentials reveal reveal-stagger">
                 {stats.map((s) => (
                   <li key={s.id}>
                     <span className="tag">→</span>
@@ -387,17 +376,17 @@ export function PortfolioHome() {
         </div>
       </section>
 
-      {/* ---------- Stack / Capabilities ---------- */}
-      <section id="stack" className="relative z-[2] py-[130px]">
+      {/* ---------- Можливості ---------- */}
+      <section id="stack" className="relative z-[2] py-[clamp(90px,11vw,150px)]">
         <div className="max-w-[1180px] mx-auto px-6 md:px-10">
           <div className="pav-label mb-6">
             <span className="bar"></span>
             {l.stackLabel}
           </div>
-          <h2 className="font-display font-normal text-[clamp(1.9rem,3.4vw,2.6rem)] tracking-[-0.3px] text-base-content">
+          <h2 data-rv className="font-display font-light text-[clamp(1.9rem,3.2vw,2.9rem)] tracking-[-0.3px] text-base-content">
             {l.stackTitle}
           </h2>
-          <div ref={stackRef} className="reveal reveal-stagger pav-stack-grid mt-[50px]">
+          <div ref={stackRef} className="reveal reveal-stagger pav-stack-grid mt-[56px]">
             {stack.map((group) => (
               <div key={group.id} className="pav-stack-col pav-spot" onMouseMove={spotlight}>
                 <h4>{group.title}</h4>
@@ -412,46 +401,50 @@ export function PortfolioHome() {
         </div>
       </section>
 
-      {/* ---------- Expertise ---------- */}
-      <section id="expertise" className="relative z-[2] py-[130px]">
-        <div className="max-w-[1180px] mx-auto px-6 md:px-10">
-          <div className="pav-label mb-6">
-            <span className="bar"></span>
-            {l.expertiseLabel}
+      {/* ---------- Експертиза: на десктопі закріплюється, рядки підсвічуються по черзі ---------- */}
+      <div>
+        <section id="expertise" data-exp-pin className="pav-exp-scene relative z-[2]">
+          <div className="max-w-[1180px] mx-auto px-6 md:px-10 w-full">
+            <div className="pav-label mb-6">
+              <span className="bar"></span>
+              {l.expertiseLabel}
+            </div>
+            <h2 className="font-display font-light text-[clamp(1.9rem,3.2vw,2.9rem)] tracking-[-0.3px] text-base-content">
+              {l.expertiseTitle}
+            </h2>
+            <div className="pav-expertise-list mt-[48px]">
+              {expertise.map((row) => (
+                <div key={row.id} data-exp-row className="pav-exp-row">
+                  <h3>
+                    <span className="n">→</span>
+                    {row.title}
+                  </h3>
+                  <p>{row.description}</p>
+                </div>
+              ))}
+            </div>
           </div>
-          <h2 className="font-display font-normal text-[clamp(1.9rem,3.4vw,2.6rem)] tracking-[-0.3px] text-base-content">
-            {l.expertiseTitle}
-          </h2>
-          <div ref={expertiseRef} className="reveal reveal-stagger pav-expertise-list mt-[50px]">
-            {expertise.map((row) => (
-              <div key={row.id} className="pav-exp-row">
-                <h3>
-                  <span className="n">→</span>
-                  {row.title}
-                </h3>
-                <p>{row.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      {/* ---------- Work / Process ---------- */}
-      <section id="work" className="relative z-[2] py-[130px]">
+      {/* ---------- Процес: лінія доростає до кожного кроку під час прокрутки ---------- */}
+      <section id="work" className="relative z-[2] py-[clamp(90px,11vw,150px)]">
         <div className="max-w-[1180px] mx-auto px-6 md:px-10">
           <div className="pav-label mb-6">
             <span className="bar"></span>
             {l.workLabel}
           </div>
-          <h2 className="font-display font-normal text-[clamp(1.9rem,3.4vw,2.6rem)] tracking-[-0.3px] text-base-content mb-2">
+          <h2 data-rv className="font-display font-light text-[clamp(1.9rem,3.2vw,2.9rem)] tracking-[-0.3px] text-base-content mb-4">
             {settings.steps_title}
           </h2>
-          <p className="text-base-content/70">{settings.steps_subtitle}</p>
-          <div ref={timelineRef} className="reveal reveal-stagger mt-[50px] flex flex-col">
+          <p data-rv className="text-base-content/70 max-w-[40em]">{settings.steps_subtitle}</p>
+          <div ref={timelineRef} className="reveal reveal-stagger mt-[56px] flex flex-col">
             {steps.map((step, i) => (
-              <div key={step.title} className="pav-t-row">
+              <div key={step.title} data-step className="pav-t-row">
                 <div className="when">{`0${i + 1}`}</div>
-                <div className="rail"></div>
+                <div className="rail">
+                  <span className="rail-fill" data-step-fill></span>
+                </div>
                 <div className="content">
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
@@ -462,24 +455,30 @@ export function PortfolioHome() {
         </div>
       </section>
 
-      {/* ---------- Contact ---------- */}
-      <section id="contact" className="relative z-[2] py-[130px] text-center">
-        <div ref={contactRef} className="reveal max-w-[640px] mx-auto px-6">
+      {/* ---------- Контакти ---------- */}
+      <section id="contact" className="relative z-[2] py-[clamp(90px,11vw,150px)] text-center">
+        <div className="max-w-[720px] mx-auto px-6">
           <div className="pav-label mb-6 justify-center">
             <span className="bar"></span>
             {l.contactLabel}
           </div>
-          <h2 className="font-display font-normal text-[clamp(2.1rem,5vw,3.5rem)] text-base-content">{settings.contact_title}</h2>
-          <p className="text-base-content/70 text-[17px] my-6 mx-auto max-w-[460px]">{settings.contact_subtitle}</p>
-          <a className="pav-btn pav-btn-primary pav-btn-shine" href={`mailto:${settings.contact_email}`}>
+          <h2 data-rv className="font-display font-light text-[clamp(2.4rem,4.6vw,4.1rem)] leading-[1.15] text-base-content">
+            {settings.contact_title}
+          </h2>
+          <p data-rv className="text-base-content/70 text-[17px] mt-7 mb-9 mx-auto max-w-[28em]">{settings.contact_subtitle}</p>
+          <a className="pav-btn pav-btn-primary pav-btn-shine" href={`mailto:${email}`}>
             {l.emailCta} <span className="pav-btn-arrow">→</span>
           </a>
-          <div className="flex justify-center gap-8 flex-wrap mt-[50px]">
-            <a href={settings.contact_social_linkedin} className="pav-contact-link">
+          <div className="flex justify-center gap-8 flex-wrap mt-[44px]">
+            <a
+              href={safeHref(settings.contact_social_linkedin, FALLBACK_SETTINGS[lang].contact_social_linkedin)}
+              className="pav-contact-link"
+              rel="noopener noreferrer"
+            >
               LinkedIn
             </a>
-            <a href={`mailto:${settings.contact_email}`} className="pav-contact-link">
-              {settings.contact_email}
+            <a href={`mailto:${email}`} className="pav-contact-link">
+              {email}
             </a>
           </div>
         </div>

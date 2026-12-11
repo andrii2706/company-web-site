@@ -1,30 +1,31 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { useWpData } from "../../hooks/useWpData";
+import { useCmsData } from "../../hooks/useCmsData";
 import { useLanguage } from "../../i18n/LanguageContext";
 import {
   getFaqs,
   getFeatureCards,
   getSiteSettings,
-  type WpFaqItem,
-  type WpFeatureCard,
-  type WpSiteSettings,
-} from "../../service/wp";
+  type FaqItem,
+  type FeatureCard,
+  type SiteSettings,
+} from "../../service/cms";
 import { FeatureIcon, CheckIcon } from "../icons/FeatureIcon";
 import { AnimatedTitle } from "../motion/AnimatedTitle";
 import { Reveal } from "../motion/Reveal";
 import { spotlight } from "../motion/spotlight";
+import { mailtoHref } from "../../service/safeUrl";
 
-// ---------- Резервний контент (використовується, якщо WordPress тимчасово недоступний) ----------
+// ---------- Резервний контент (використовується, якщо CMS тимчасово недоступна) ----------
 
-const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
+const FALLBACK_SETTINGS: Record<"uk" | "en", SiteSettings> = {
   "uk": {
     "services_title": "Послуги: від сайту до внутрішньої системи",
     "services_subtitle": "Беремо проєкт цілком або підсилюємо вашу команду. Оцінку й план робіт ви отримуєте до старту.",
     "quick_contact_title": "Обговоримо ваш проєкт?",
     "quick_contact_subtitle": "Розкажіть коротко про задачу: протягом одного робочого дня відповімо з питаннями або орієнтовною оцінкою.",
     "quick_contact_button": "Написати нам",
-    "contact_email": "hello@pavit.dev",
+    "contact_email": "pavit202508@gmail.com",
     "faq_title": "Часті запитання"
   },
   "en": {
@@ -33,12 +34,12 @@ const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
     "quick_contact_title": "Shall we discuss your project?",
     "quick_contact_subtitle": "Tell us briefly about your task: within one business day we'll reply with questions or a rough estimate.",
     "quick_contact_button": "Get in touch",
-    "contact_email": "hello@pavit.dev",
+    "contact_email": "pavit202508@gmail.com",
     "faq_title": "Frequently asked questions"
   }
 };
 
-const FALLBACK_FEATURES: Record<"uk" | "en", WpFeatureCard[]> = {
+const FALLBACK_FEATURES: Record<"uk" | "en", FeatureCard[]> = {
   "uk": [
     {
       "id": 1,
@@ -141,7 +142,7 @@ const FALLBACK_FEATURES: Record<"uk" | "en", WpFeatureCard[]> = {
   ]
 };
 
-const FALLBACK_FAQS: Record<"uk" | "en", WpFaqItem[]> = {
+const FALLBACK_FAQS: Record<"uk" | "en", FaqItem[]> = {
   "uk": [
     {
       "id": 1,
@@ -230,12 +231,12 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 
 export function Services() {
   const { lang, localizePath } = useLanguage();
-  const { data: settings } = useWpData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
-  const { data: features } = useWpData(
+  const { data: settings } = useCmsData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
+  const { data: features } = useCmsData(
     () => getFeatureCards("services", lang),
     FALLBACK_FEATURES[lang],
   );
-  const { data: faqs } = useWpData(() => getFaqs(lang), FALLBACK_FAQS[lang]);
+  const { data: faqs } = useCmsData(() => getFaqs(lang), FALLBACK_FAQS[lang]);
 
   return (
     <>
@@ -291,7 +292,7 @@ export function Services() {
               {settings.quick_contact_button}
             </Link>
             <a
-              href={`mailto:${settings.contact_email}`}
+              href={mailtoHref(settings.contact_email)}
               className="pav-btn pav-btn-ghost w-full"
             >
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none">

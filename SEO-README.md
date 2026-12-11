@@ -17,12 +17,12 @@
    Мій `index.html` його не містить. Скопіюйте ваш рядок
    `<meta name="google-site-verification" content="...">` зі старого `index.html`
    у новий (місце позначене коментарем у `<head>`), інакше Google може зняти підтвердження власності.
-2. **Текст головної живе у WordPress** (ACF «pav-settings»: hero_title, hero_subtitle, about_*).
+2. **Текст головної живе в CMS** (Strapi → «Тексти сайту»: hero_title, hero_subtitle, about_*).
    Google побачить саме його. Додайте в `hero_subtitle` (uk) фразу на кшталт:
    «PAV IT (ПАВ ІТ) — агенція веб-розробки: створення сайтів і веб-додатків…»,
    а в `hero_title` — слова «розробка сайтів / веб-додатків». Без цього у видимому тексті
    не буде тих слів, за якими вас шукають.
-3. Футер: поле `footer_copyright` у WP теж має містити «PAV IT (ПАВ ІТ)».
+3. Футер: поле `footer_copyright` у CMS теж має містити «PAV IT (ПАВ ІТ)».
 
 ## Деплой
 `git add . && git commit -m "SEO: prerender, meta, sitemap" && git push` — Actions збере й залиє `dist/`.

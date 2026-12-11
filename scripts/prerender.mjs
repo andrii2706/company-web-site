@@ -48,7 +48,8 @@ function headBlock(lang, key) {
         { "@type": "ListItem", position: 2, name: meta.crumb, item: url },
       ],
     };
-    lines.push(`<script type="application/ld+json">${JSON.stringify(crumbs)}</script>`);
+    // "<" екрануємо, щоб текст у meta.ts ніколи не міг закрити тег </script> раніше часу.
+    lines.push(`<script type="application/ld+json">${JSON.stringify(crumbs).replace(/</g, "\\u003c")}</script>`);
   }
   return lines.join("\n    ");
 }

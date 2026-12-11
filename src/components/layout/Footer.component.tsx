@@ -1,28 +1,28 @@
 import { Link } from "react-router";
-import { useWpData } from "../../hooks/useWpData";
+import { useCmsData } from "../../hooks/useCmsData";
 import { useLanguage } from "../../i18n/LanguageContext";
-import { getSiteSettings, type WpSiteSettings } from "../../service/wp";
+import { getSiteSettings, type SiteSettings } from "../../service/cms";
 
-const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
+const FALLBACK_SETTINGS: Record<"uk" | "en", SiteSettings> = {
   uk: {
     site_name: "PAV IT",
     footer_tagline: "Сайти, веб-застосунки та автоматизація для бізнесу. Львів, Україна.",
     footer_copyright: "© 2026 PAV IT (ПАВ ІТ). Усі права захищено.",
-    contact_email: "hello@pavit.dev",
+    contact_email: "pavit202508@gmail.com",
     contact_office_city: "Львів, Україна",
   },
   en: {
     site_name: "PAV IT",
     footer_tagline: "Websites, web apps and automation for business. Lviv, Ukraine.",
     footer_copyright: "© 2026 PAV IT. All rights reserved.",
-    contact_email: "hello@pavit.dev",
+    contact_email: "pavit202508@gmail.com",
     contact_office_city: "Lviv, Ukraine",
   },
 };
 
 export function Footer() {
   const { lang, t, localizePath } = useLanguage();
-  const { data: settings } = useWpData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
+  const { data: settings } = useCmsData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
 
   return (
     <footer className="border-t border-primary/15">
@@ -43,11 +43,8 @@ export function Footer() {
             <Link to={localizePath("/services")} className="block hover:text-primary transition-colors">
               {t.footer.features}
             </Link>
-            <Link to={localizePath("/services")} className="block hover:text-primary transition-colors">
+            <Link to={`${localizePath("/")}#work`} className="block hover:text-primary transition-colors">
               {t.footer.pricing}
-            </Link>
-            <Link to={localizePath("/services")} className="block hover:text-primary transition-colors">
-              {t.footer.demo}
             </Link>
           </div>
         </div>

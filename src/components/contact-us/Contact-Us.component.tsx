@@ -1,19 +1,20 @@
 import { useState, type FormEvent } from "react";
-import { useWpData } from "../../hooks/useWpData";
+import { useCmsData } from "../../hooks/useCmsData";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { AnimatedTitle } from "../motion/AnimatedTitle";
-import { getSiteSettings, type WpSiteSettings } from "../../service/wp";
+import { getSiteSettings, type SiteSettings } from "../../service/cms";
+import { safeHref } from "../../service/safeUrl";
 
-const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
+const FALLBACK_SETTINGS: Record<"uk" | "en", SiteSettings> = {
   "uk": {
     "contact_title": "Розкажіть про ваш проєкт",
     "contact_subtitle": "Опишіть задачу в кількох реченнях: протягом одного робочого дня повернемось з уточнювальними питаннями або першою оцінкою.",
-    "contact_email": "hello@pavit.dev",
+    "contact_email": "pavit202508@gmail.com",
     "contact_support_hours": "Пн–Пт, 9:00–18:00 за Києвом",
     "contact_office_city": "Львів, Україна",
     "contact_office_note": "Працюємо віддалено, зустрічі у Львові за домовленістю",
     "contact_social_twitter": "#",
-    "contact_social_linkedin": "#",
+    "contact_social_linkedin": "https://www.linkedin.com/company/pav-it/posts/",
     "contact_social_github": "#",
     "contact_consent_text": "Погоджуюсь на обробку моїх персональних даних, щоб отримати відповідь на звернення.",
     "contact_success_title": "Дякуємо, повідомлення надіслано",
@@ -22,12 +23,12 @@ const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
   "en": {
     "contact_title": "Tell us about your project",
     "contact_subtitle": "Describe your task in a few sentences: within one business day we'll come back with questions or a first estimate.",
-    "contact_email": "hello@pavit.dev",
+    "contact_email": "pavit202508@gmail.com",
     "contact_support_hours": "Mon–Fri, 9:00–18:00 Kyiv time",
     "contact_office_city": "Lviv, Ukraine",
     "contact_office_note": "Remote-first, meetings in Lviv by arrangement",
     "contact_social_twitter": "#",
-    "contact_social_linkedin": "#",
+    "contact_social_linkedin": "https://www.linkedin.com/company/pav-it/posts/",
     "contact_social_github": "#",
     "contact_consent_text": "I agree to the processing of my personal data so that you can reply to my request.",
     "contact_success_title": "Thank you, your message has been sent",
@@ -38,7 +39,7 @@ const FALLBACK_SETTINGS: Record<"uk" | "en", WpSiteSettings> = {
 export function ContactUs() {
   const [submitted, setSubmitted] = useState(false);
   const { lang, t } = useLanguage();
-  const { data: settings } = useWpData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
+  const { data: settings } = useCmsData(() => getSiteSettings(lang), FALLBACK_SETTINGS[lang]);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -104,7 +105,7 @@ export function ContactUs() {
               <p className="font-medium text-sm mb-3 text-base-content">{t.contactInfo.social}</p>
               <div className="flex gap-3">
                 <a
-                  href={settings.contact_social_linkedin}
+                  href={safeHref(settings.contact_social_linkedin)}
                   className="btn btn-square btn-ghost btn-sm border border-primary/15 hover:border-primary hover:bg-primary/10"
                   aria-label="LinkedIn"
                 >

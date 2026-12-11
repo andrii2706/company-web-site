@@ -1,0 +1,378 @@
+{
+  "uk": {
+    "settings": {
+      "site_name": "PAV IT",
+      "hero_badge": "Приймаємо нові проєкти",
+      "hero_cta_primary": "Обговорити проєкт",
+      "hero_cta_secondary": "Наші послуги",
+      "steps_title": "Як ми працюємо: три кроки до запуску",
+      "about_badge": "Комерційна розробка з 2021 року",
+      "story_title": "Як з'явилась PAV IT",
+      "principles_title": "Принципи, якими керуємось",
+      "team_title": "Команда",
+      "join_title": "Хочете працювати з нами?",
+      "join_button": "Написати нам",
+      "services_title": "Послуги: від сайту до внутрішньої системи",
+      "faq_title": "Часті запитання",
+      "quick_contact_title": "Обговоримо ваш проєкт?",
+      "quick_contact_button": "Написати нам",
+      "contact_email": "pavit202508@gmail.com",
+      "contact_support_hours": "Пн–Пт, 9:00–18:00 за Києвом",
+      "contact_office_city": "Львів, Україна",
+      "contact_office_note": "Працюємо віддалено, зустрічі у Львові за домовленістю",
+      "contact_social_linkedin": "https://www.linkedin.com/company/pav-it/posts/",
+      "contact_success_title": "Дякуємо, повідомлення надіслано",
+      "footer_copyright": "© 2026 PAV IT (ПАВ ІТ). Усі права захищено.",
+      "hero_title": "Розробляємо сайти й веб-застосунки, які працюють на ваш бізнес",
+      "hero_subtitle": "PAV IT (ПАВ ІТ) — команда веб-розробки зі Львова. Створення сайтів, MVP і внутрішніх веб-застосунків на Angular, React, Next.js і Vue.js: від оцінки й дизайну до запуску та підтримки.",
+      "about_title": "Досвід enterprise-проєктів для бізнесу будь-якого розміру",
+      "about_intro": "За нами 5+ років комерційної розробки: платформи пошуку й контенту, системи обліку робочого часу, клієнтські платформи з мікросервісною архітектурою, корпоративні сайти на WordPress і HubSpot. Ми не лише закриваємо задачі: продумуємо архітектуру, чесно оцінюємо терміни й документуємо рішення, щоб продукт легко розвивався після запуску.",
+      "story_p1": "Засновник PAV IT Андрій Паславський з 2021 року розробляє комерційні продукти в львівських IT-компаніях wwWestSolution і Sombra: пошукові платформи, системи обліку часу, клієнтські платформи з мікросервісною архітектурою, корпоративні сайти.",
+      "story_p2": "На цих проєктах стало видно: бізнесу часто бракує не розробників, а команди, яка відповідає за результат цілком: від оцінки й архітектури до документації та підтримки після запуску.",
+      "story_p3": "Так у 2026 році з'явилась PAV IT: невелика команда розробників і бізнес-аналітика, що працює напряму з клієнтами. Ми беремо проєкти, які можемо зробити добре, і лишаємось поруч після релізу.",
+      "contact_title": "Розкажіть про ваш проєкт",
+      "contact_subtitle": "Опишіть задачу в кількох реченнях: протягом одного робочого дня повернемось з уточнювальними питаннями або першою оцінкою.",
+      "contact_consent_text": "Погоджуюсь на обробку моїх персональних даних, щоб отримати відповідь на звернення.",
+      "contact_success_text": "Відповімо на вказану пошту протягом одного робочого дня. Якщо питання термінове, напишіть нам у LinkedIn.",
+      "footer_tagline": "Сайти, веб-застосунки та автоматизація для бізнесу. Львів, Україна.",
+      "steps_subtitle": "Прозорий процес без сюрпризів: ви знаєте, що ми робимо, скільки це триває і скільки коштує.",
+      "principles_subtitle": "Те, що ви помітите з першого дзвінка, а не гасла на сайті.",
+      "team_subtitle": "Невелика команда: ви спілкуєтесь напряму з тими, хто пише код.",
+      "join_subtitle": "Шукаємо розробників і дизайнерів, яким не байдуже до деталей. Надішліть резюме або посилання на портфоліо.",
+      "services_subtitle": "Беремо проєкт цілком або підсилюємо вашу команду. Оцінку й план робіт ви отримуєте до старту.",
+      "quick_contact_subtitle": "Розкажіть коротко про задачу: протягом одного робочого дня відповімо з питаннями або орієнтовною оцінкою."
+    },
+    "features": [
+      {
+        "title": "Сайти та лендінги",
+        "description": "Корпоративні сайти, лендінги й міграція старих сайтів на сучасний стек. Даємо адмінку, в якій ваша команда сама оновлює тексти.",
+        "features_list": "Next.js, React, WordPress, Strapi\nАдаптивний дизайн і SEO-база\nАдмінка для контенту без програміста",
+        "icon": "grid",
+        "page": "services",
+        "order": 1
+      },
+      {
+        "title": "Веб-застосунки та MVP",
+        "description": "Кабінети клієнтів, портали та SaaS-продукти. Починаємо з MVP, щоб швидко перевірити ідею, і розвиваємо продукт далі.",
+        "features_list": "Angular, React, Vue.js, Next.js\nNode.js, NestJS, REST API\nРолі, доступи, двофакторний вхід",
+        "icon": "cube",
+        "page": "services",
+        "order": 2
+      },
+      {
+        "title": "Автоматизація та інтеграції",
+        "description": "Замінюємо Excel і ручне перенесення даних веб-системами: зв'язуємо CRM, облік і таблиці, налаштовуємо звіти й вбудовуємо AI у рутинні процеси.",
+        "features_list": "Інтеграції з Salesforce і HubSpot\nІмпорт з 1С/BAS, Google Sheets, Apps Script\nAI-автоматизація рутинних задач",
+        "icon": "chart",
+        "page": "services",
+        "order": 3
+      },
+      {
+        "title": "Підтримка та розвиток",
+        "description": "Беремо на підтримку існуючі проєкти: аудит коду, виправлення, новий функціонал і технічна документація для майбутніх розробників.",
+        "features_list": "Аудит і доробка чужого коду\nМіграції на сучасний стек\nПогодинна оплата зі звітом про роботу",
+        "icon": "shield",
+        "page": "services",
+        "order": 4
+      },
+      {
+        "title": "Сайти та лендінги",
+        "description": "Корпоративні сайти, лендінги й промосторінки на Next.js, React або WordPress: швидкі, адаптивні, з SEO-базою і зручною адмінкою для контенту.",
+        "features_list": "",
+        "icon": "grid",
+        "page": "dashboard",
+        "order": 1
+      },
+      {
+        "title": "Веб-застосунки та MVP",
+        "description": "Кабінети, портали та SaaS-продукти на Angular, React і Node.js: від першої версії для перевірки ідеї до стабільного продукту.",
+        "features_list": "",
+        "icon": "cube",
+        "page": "dashboard",
+        "order": 2
+      },
+      {
+        "title": "Автоматизація та інтеграції",
+        "description": "Внутрішні системи замість Excel і ручної роботи: інтеграції з CRM, імпорт з 1С/BAS і Google Sheets, звітність, AI у бізнес-процесах.",
+        "features_list": "",
+        "icon": "chart",
+        "page": "dashboard",
+        "order": 3
+      },
+      {
+        "title": "Чесна оцінка",
+        "description": "Називаємо терміни й бюджет до старту і одразу попереджаємо, якщо щось змінюється. Без сюрпризів у рахунку.",
+        "features_list": "",
+        "icon": "clock",
+        "page": "about",
+        "order": 1
+      },
+      {
+        "title": "Архітектура на виріст",
+        "description": "Пишемо код, який через рік зможе підтримувати інша команда: зрозуміла структура, перевикористовні компоненти, документація.",
+        "features_list": "",
+        "icon": "grid",
+        "page": "about",
+        "order": 2
+      },
+      {
+        "title": "Ваш код і дані належать вам",
+        "description": "Репозиторій, доступи й документація належать клієнту. Працюємо за NDA, коли це потрібно.",
+        "features_list": "",
+        "icon": "lock",
+        "page": "about",
+        "order": 3
+      }
+    ],
+    "stats": [
+      {
+        "value": "5+",
+        "label": "років комерційної розробки",
+        "order": 1
+      },
+      {
+        "value": "7+",
+        "label": "комерційних проєктів у портфоліо",
+        "order": 2
+      },
+      {
+        "value": "4",
+        "label": "фреймворки: Angular, React, Next.js, Vue",
+        "order": 3
+      },
+      {
+        "value": "24 год",
+        "label": "на відповідь на запит",
+        "order": 4
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Скільки коштує розробка?",
+        "answer": "Залежить від обсягу. Після короткого брифу даємо оцінку в годинах і фіксований бюджет першого етапу. Підтримку після запуску рахуємо погодинно, зі звітом про виконані роботи.",
+        "order": 1
+      },
+      {
+        "question": "Скільки часу займає проєкт?",
+        "answer": "Орієнтовно: лендінг 1–2 тижні, корпоративний сайт 3–6 тижнів, MVP веб-застосунку 6–12 тижнів. Точні терміни фіксуємо в плані робіт після брифу.",
+        "order": 2
+      },
+      {
+        "question": "Чи можете доробити чи підтримувати існуючий проєкт?",
+        "answer": "Так. Спершу робимо аудит коду й описуємо, що є, потім пропонуємо план: виправлення, доробки або поетапну міграцію на сучасний стек.",
+        "order": 3
+      },
+      {
+        "question": "На яких технологіях працюєте?",
+        "answer": "Front-end: Angular, React, Next.js, Vue.js, TypeScript, Tailwind CSS. Back-end: Node.js, NestJS, REST API. CMS: WordPress, Strapi. Інтеграції: Salesforce, HubSpot, Google Sheets, 1С/BAS.",
+        "order": 4
+      },
+      {
+        "question": "Як проходить співпраця?",
+        "answer": "Короткий дзвінок, бриф і оцінка, робота спринтами з демо кожні 1–2 тижні, запуск, підтримка. Ви маєте доступ до репозиторію й бачите прогрес з першого тижня.",
+        "order": 5
+      },
+      {
+        "question": "Чи підписуєте NDA і чи працюєте з іноземними клієнтами?",
+        "answer": "Так, підписуємо NDA до обговорення деталей. Працюємо віддалено, спілкуємось українською та англійською.",
+        "order": 6
+      }
+    ],
+    "team": [
+      {
+        "name": "Андрій Паславський",
+        "role": "Засновник, Lead Front-End Developer",
+        "color": "#8A5A2B",
+        "order": 1
+      }
+    ]
+  },
+  "en": {
+    "settings": {
+      "site_name": "PAV IT",
+      "hero_badge": "Open for new projects",
+      "hero_cta_primary": "Discuss your project",
+      "hero_cta_secondary": "Our services",
+      "steps_title": "How we work: three steps to launch",
+      "about_badge": "Building commercial software since 2021",
+      "story_title": "How PAV IT started",
+      "principles_title": "Principles we work by",
+      "team_title": "The team",
+      "join_title": "Want to work with us?",
+      "join_button": "Write to us",
+      "services_title": "Services: from a website to an internal system",
+      "faq_title": "Frequently asked questions",
+      "quick_contact_title": "Shall we discuss your project?",
+      "quick_contact_button": "Get in touch",
+      "contact_email": "pavit202508@gmail.com",
+      "contact_support_hours": "Mon–Fri, 9:00–18:00 Kyiv time",
+      "contact_office_city": "Lviv, Ukraine",
+      "contact_office_note": "Remote-first, meetings in Lviv by arrangement",
+      "contact_social_linkedin": "https://www.linkedin.com/company/pav-it/posts/",
+      "contact_success_title": "Thank you, your message has been sent",
+      "footer_copyright": "© 2026 PAV IT. All rights reserved.",
+      "hero_title": "Websites and web apps that work for your business",
+      "hero_subtitle": "PAV IT is a web development team from Lviv, Ukraine. We build websites, MVPs and internal web apps with Angular, React, Next.js and Vue.js, from estimate and design to launch and support.",
+      "about_title": "Enterprise experience for businesses of any size",
+      "about_intro": "We bring 5+ years of commercial development: search and content platforms, time-tracking systems, client platforms with a microservice architecture, corporate websites on WordPress and HubSpot. We don't just close tickets: we think through the architecture, give honest estimates and document our decisions, so the product is easy to grow after launch.",
+      "story_p1": "Since 2021, PAV IT founder Andrii Paslavskyi has built commercial products at Lviv IT companies wwWestSolution and Sombra: search platforms, time-tracking systems, client platforms with a microservice architecture, corporate websites.",
+      "story_p2": "Those projects made one thing clear: businesses often lack not developers, but a team that owns the whole result, from estimate and architecture to documentation and support after launch.",
+      "story_p3": "That's how PAV IT started in 2026: a small team of developers and a business analyst working directly with clients. We take on projects we can do well, and we stay with you after release.",
+      "contact_title": "Tell us about your project",
+      "contact_subtitle": "Describe your task in a few sentences: within one business day we'll come back with questions or a first estimate.",
+      "contact_consent_text": "I agree to the processing of my personal data so that you can reply to my request.",
+      "contact_success_text": "We'll reply to your email within one business day. If it's urgent, message us on LinkedIn.",
+      "footer_tagline": "Websites, web apps and automation for business. Lviv, Ukraine.",
+      "steps_subtitle": "A transparent process with no surprises: you know what we're doing, how long it takes and what it costs.",
+      "principles_subtitle": "What you'll notice from the first call, not slogans on a website.",
+      "team_subtitle": "A small team: you talk directly to the people who write the code.",
+      "join_subtitle": "We're looking for developers and designers who care about details. Send us your CV or portfolio link.",
+      "services_subtitle": "We take on the whole project or strengthen your team. You get an estimate and a work plan before we start.",
+      "quick_contact_subtitle": "Tell us briefly about your task: within one business day we'll reply with questions or a rough estimate."
+    },
+    "features": [
+      {
+        "title": "Websites and landing pages",
+        "description": "Corporate websites, landing pages and migration of old sites to a modern stack. You get an admin panel where your team updates content without a developer.",
+        "features_list": "Next.js, React, WordPress, Strapi\nResponsive design and SEO basics\nContent admin without a developer",
+        "icon": "grid",
+        "page": "services",
+        "order": 1
+      },
+      {
+        "title": "Web apps and MVPs",
+        "description": "Client portals, dashboards and SaaS products. We start with an MVP to test the idea fast, then grow the product.",
+        "features_list": "Angular, React, Vue.js, Next.js\nNode.js, NestJS, REST API\nRoles, permissions, two-factor login",
+        "icon": "cube",
+        "page": "services",
+        "order": 2
+      },
+      {
+        "title": "Automation and integrations",
+        "description": "We replace spreadsheets and manual data entry with web systems: we connect CRM, accounting and spreadsheets, set up reports and add AI to routine processes.",
+        "features_list": "Salesforce and HubSpot integrations\nImports from 1C/BAS, Google Sheets, Apps Script\nAI automation of routine tasks",
+        "icon": "chart",
+        "page": "services",
+        "order": 3
+      },
+      {
+        "title": "Support and development",
+        "description": "We take over existing projects: code audit, fixes, new features and technical documentation for future developers.",
+        "features_list": "Audit and extension of existing code\nMigrations to a modern stack\nHourly billing with a work report",
+        "icon": "shield",
+        "page": "services",
+        "order": 4
+      },
+      {
+        "title": "Websites and landing pages",
+        "description": "Corporate websites, landing pages and promo pages on Next.js, React or WordPress: fast, responsive, SEO-ready, with an easy admin panel for content.",
+        "features_list": "",
+        "icon": "grid",
+        "page": "dashboard",
+        "order": 1
+      },
+      {
+        "title": "Web apps and MVPs",
+        "description": "Client portals, dashboards and SaaS products on Angular, React and Node.js: from a first version that tests the idea to a stable product.",
+        "features_list": "",
+        "icon": "cube",
+        "page": "dashboard",
+        "order": 2
+      },
+      {
+        "title": "Automation and integrations",
+        "description": "Internal systems that replace spreadsheets and manual work: CRM integrations, imports from 1C/BAS and Google Sheets, reporting, AI in business processes.",
+        "features_list": "",
+        "icon": "chart",
+        "page": "dashboard",
+        "order": 3
+      },
+      {
+        "title": "Honest estimates",
+        "description": "We name the timeline and budget before we start and tell you right away if anything changes. No surprises on the invoice.",
+        "features_list": "",
+        "icon": "clock",
+        "page": "about",
+        "order": 1
+      },
+      {
+        "title": "Architecture that scales",
+        "description": "We write code another team could maintain a year from now: clear structure, reusable components, documentation.",
+        "features_list": "",
+        "icon": "grid",
+        "page": "about",
+        "order": 2
+      },
+      {
+        "title": "Your code and data stay yours",
+        "description": "The repository, access and documentation belong to the client. We work under NDA when needed.",
+        "features_list": "",
+        "icon": "lock",
+        "page": "about",
+        "order": 3
+      }
+    ],
+    "stats": [
+      {
+        "value": "5+",
+        "label": "years of commercial development",
+        "order": 1
+      },
+      {
+        "value": "7+",
+        "label": "commercial projects in our portfolio",
+        "order": 2
+      },
+      {
+        "value": "4",
+        "label": "frameworks: Angular, React, Next.js, Vue",
+        "order": 3
+      },
+      {
+        "value": "24 h",
+        "label": "to reply to your request",
+        "order": 4
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How much does development cost?",
+        "answer": "It depends on the scope. After a short brief we give an estimate in hours and a fixed budget for the first stage. Support after launch is billed hourly, with a report of the work done.",
+        "order": 1
+      },
+      {
+        "question": "How long does a project take?",
+        "answer": "Roughly: a landing page 1–2 weeks, a corporate website 3–6 weeks, a web app MVP 6–12 weeks. We fix the exact timeline in the work plan after the brief.",
+        "order": 2
+      },
+      {
+        "question": "Can you extend or maintain an existing project?",
+        "answer": "Yes. First we audit the code and document what's there, then propose a plan: fixes, new features or a step-by-step migration to a modern stack.",
+        "order": 3
+      },
+      {
+        "question": "What technologies do you use?",
+        "answer": "Front-end: Angular, React, Next.js, Vue.js, TypeScript, Tailwind CSS. Back-end: Node.js, NestJS, REST API. CMS: WordPress, Strapi. Integrations: Salesforce, HubSpot, Google Sheets, 1C/BAS.",
+        "order": 4
+      },
+      {
+        "question": "How does working with you look?",
+        "answer": "A short call, a brief and estimate, sprints with a demo every 1–2 weeks, launch, support. You get access to the repository and see progress from the first week.",
+        "order": 5
+      },
+      {
+        "question": "Do you sign NDAs and work with international clients?",
+        "answer": "Yes, we sign an NDA before discussing details. We work remotely and communicate in Ukrainian and English.",
+        "order": 6
+      }
+    ],
+    "team": [
+      {
+        "name": "Andrii Paslavskyi",
+        "role": "Founder, Lead Front-End Developer",
+        "color": "#8A5A2B",
+        "order": 1
+      }
+    ]
+  }
+}

@@ -1,132 +1,55 @@
-# Pav It — флоу деплою (від локального проєкту до живого сайту)
+# PAV IT — деплой (сайт + CMS)
 
-Схема: **React на Vercel (безкоштовно) + WordPress на InfinityFree (безкоштовно)**,
-з'єднані через rewrite на Vercel (без потреби в CORS-налаштуваннях на WP).
+Схема: **сайт (React, статичні файли) на InfinityFree** + **CMS (Strapi 5, Node.js) на окремому хостингу**.
+InfinityFree запускає лише PHP, тому Strapi там працювати не може — йому потрібен хостинг з Node.js
+і постійною базою даних (PostgreSQL).
 
-Якщо після перегляду вирішите брати платний хостинг замість InfinityFree —
-міняється тільки Етап 2 (де саме лежить WP), решта флоу ідентична.
+## 1. CMS (Strapi) — один раз
 
----
+Підходить будь-який хостинг з Node.js 22+: Strapi Cloud, Railway, Render, VPS.
+База — PostgreSQL (у хостингу або окремо, напр. Neon). SQLite-файл для продакшну не підходить:
+на більшості хмар диск очищається при перезапуску.
 
-## Етап 0. Що має бути готово перед стартом
+1. Створіть сервіс із цього репозиторію, **Root directory: `cms`**.
+   - Build: `npm ci && npm run build`
+   - Start: `npm run start`
+2. Змінні оточення (значення — нові, не з локального `.env`):
 
-- [ ] Локальний WordPress (`pav-it-be`) з активним ACF, CPT UI, і нашим плагіном
-      `pavit-acf-bootstrap` — контент уже засіяний і перевірений локально
-      (`/wp-json/wp/v2/pav-faq` віддає реальний текст).
-- [ ] React-проєкт (`company-web-app`) з `npm run dev` показує реальні дані з локального WP.
-- [ ] Акаунт на GitHub (для Vercel — деплой іде з git-репозиторію).
-- [ ] Акаунт на vercel.com (можна увійти напряму через GitHub).
-- [ ] Акаунт на infinityfree.net.
+   | Змінна | Значення |
+   | --- | --- |
+   | `NODE_ENV` | `production` |
+   | `APP_KEYS` | 4 випадкові рядки через кому |
+   | `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`, `TRANSFER_TOKEN_SALT`, `JWT_SECRET`, `ENCRYPTION_KEY` | випадкові рядки |
+   | `DATABASE_CLIENT` | `postgres` |
+   | `DATABASE_URL` | рядок підключення до PostgreSQL |
+   | `DATABASE_SSL` | `true` (для хмарних баз) |
+   | `CORS_ORIGINS` | `https://pav-it.ct.ws` |
 
----
+   Випадковий рядок: `node -e "console.log(require('crypto').randomBytes(16).toString('base64'))"`.
+3. Після першого деплою відкрийте `https://<адреса-cms>/admin`, створіть адміністратора.
+   Контент заповниться автоматично (як локально).
+4. Перевірка: `https://<адреса-cms>/api/site-setting?locale=uk` повертає JSON з текстами.
 
-## Етап 1. Готуємо WordPress до переїзду (локально, ще на XAMPP)
+## 2. Сайт (React → InfinityFree)
 
-1. **Експорт бази**: XAMPP → `http://localhost/phpmyadmin` → база `pav-it-db` → вкладка **Export** → формат SQL → Go. Зберігаєте `pav-it-db.sql`.
-2. **Архів файлів**: заходите в `C:\xampp\htdocs\pav-it-be` (або `/Applications/XAMPP/htdocs/pav-it-be` на Mac) → архівуєте всю папку в `pav-it-be.zip`.
+1. GitHub → репозиторій → **Settings → Secrets and variables → Actions → Variables** →
+   `VITE_CMS_URL` = `https://<адреса-cms>` (без `/api`).
+2. Секрети FTP (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`) — як і раніше.
+3. Push у `main` → Actions збирає сайт з цією адресою (вона ж потрапляє в CSP) і заливає `dist/` по FTP.
 
-Ці два файли (SQL + zip) — все, що потрібно для переїзду.
+## 3. Після переходу
 
----
+- Перевірте сайт: DevTools → Network → запити `…/api/…` зі статусом 200.
+- Змініть будь-який текст у CMS → Publish → оновіть сайт: зміна видна.
+- WordPress (`pav-it-be`) на InfinityFree більше не потрібен. Коли переконаєтесь, що все працює,
+  зробіть експорт бази на згадку й видаліть WordPress-файли та базу з хостингу —
+  непотрібна адмінка, яку ніхто не оновлює, найчастіше й зламують.
 
-## Етап 2. Піднімаємо WordPress на InfinityFree
+## Якщо щось не працює
 
-1. Реєстрація на infinityfree.net → **Create Account** → отримуєте:
-   - тимчасовий домен виду `yourname.infinityfreeapp.com` (або підключаєте свій домен, якщо є),
-   - дані FTP (хост, логін, пароль),
-   - дані MySQL (хост, ім'я бази, користувач, пароль) — у панелі керування (**Client Area → MySQL Databases**).
-2. **Заливка файлів**: FTP-клієнтом (FileZilla) або вбудованим File Manager у панелі — заливаєте вміст `pav-it-be.zip` у папку `htdocs/` вашого акаунта (це корінь домену на InfinityFree).
-3. **Імпорт бази**: панель → **phpMyAdmin** → обираєте вашу нову базу → **Import** → обираєте `pav-it-db.sql` → Go.
-4. **Правимо `wp-config.php`** (через File Manager, кнопка "Edit"):
-   ```php
-   define( 'DB_NAME', 'ваша_нова_назва_бази' );
-   define( 'DB_USER', 'ваш_новий_користувач' );
-   define( 'DB_PASSWORD', 'ваш_новий_пароль' );
-   define( 'DB_HOST', 'той_хост_що_дала_панель' ); // на InfinityFree зазвичай НЕ localhost
-   ```
-5. **Заміна URL у базі** — встановіть плагін **Better Search Replace** (Plugins → Add New → пошук → Install → Activate), потім Tools → Better Search Replace:
-   - Search: `http://localhost/pav-it-be`
-   - Replace: `https://yourname.infinityfreeapp.com`
-   - Відмітити всі таблиці → спершу **Dry Run**, перевірити кількість замін → потім реальний запуск.
-6. Зайти в `https://yourname.infinityfreeapp.com/wp-admin/` — переконатись, що адмінка відкривається і логін працює.
-7. **Permalinks**: Settings → Permalinks → "Назва запису" → Save (обов'язково перезберегти навіть якщо вже стояло так локально — правила рерайту прив'язані до конкретного сервера).
-8. **Перевірка REST API**:
-   ```
-   https://yourname.infinityfreeapp.com/wp-json/wp/v2/pav-faq
-   https://yourname.infinityfreeapp.com/wp-json/wp/v2/pav-settings
-   ```
-   Мають повернути JSON з вашим реальним контентом (не порожній масив).
-
----
-
-## Етап 3. Готуємо React-проєкт до продакшн-білда
-
-У `company-web-app/` створіть `vercel.json` (в корені проєкту, поруч з `package.json`):
-
-```json
-{
-  "rewrites": [
-    {
-      "source": "/wp-json/:path*",
-      "destination": "https://yourname.infinityfreeapp.com/wp-json/:path*"
-    }
-  ]
-}
-```
-
-Підставте свій реальний домен InfinityFree замість `yourname.infinityfreeapp.com`.
-
-> `.env`/`VITE_WP_API_URL` для продакшну можна НЕ задавати — код і так іде
-> за відносним шляхом `/wp-json`, а rewrite вище непомітно для браузера
-> перенаправляє ці запити на справжній WordPress. CORS не потрібен.
-
-Локально перевірте, що проєкт все ще збирається:
-
-```bash
-npm install
-npm run build
-```
-
----
-
-## Етап 4. Заливаємо React на Vercel
-
-1. Запуште проєкт у GitHub-репозиторій (якщо ще не там):
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial deploy"
-   git remote add origin https://github.com/ваш-акаунт/company-web-app.git
-   git push -u origin main
-   ```
-2. vercel.com → **Add New → Project** → **Import Git Repository** → обираєте цей репозиторій.
-3. Vercel сам розпізнає Vite-проєкт. Перевірте поля:
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-4. **Deploy**. Через хвилину-дві отримуєте адресу типу `company-web-app.vercel.app`.
-
----
-
-## Етап 5. Фінальна перевірка (і БЕ, і ФЕ разом)
-
-- [ ] `https://company-web-app.vercel.app/` відкривається, показує **реальний контент** з WP (не fallback-текст типу "Новий редактор компонентів вже доступний" — хоча в даному разі текст співпадає, тому раджу тимчасово змінити щось в WP-адмінці й перевірити, що на сайті теж зміниться).
-- [ ] DevTools → Network → запит на `/wp-json/wp/v2/pav-faq` — статус 200, у відповіді JSON.
-- [ ] Прямий перехід на `https://company-web-app.vercel.app/about-us` (вставити в адресний рядок, не переходом по кліку) — не 404.
-- [ ] Форма на `/contact-us` — сабміт хоча б показує екран "Повідомлення надіслано" (сама відправка на пошту — окрема тема, наразі форма локально імітує успіх).
-- [ ] `https://yourname.infinityfreeapp.com/wp-admin/` — можна зайти і відредагувати, наприклад, один FAQ, і побачити зміну на живому React-сайті після оновлення сторінки.
-
----
-
-## Якщо щось не збіглось
-
-| Симптом                                               | Де шукати причину                                                                                                              |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| React показує fallback-текст, а не реальний з WP      | DevTools → Network → запит на `/wp-json/...` — дивитись статус і тіло відповіді                                                |
-| 404 на `/wp-json/...`                                 | Permalinks на InfinityFree не пересзбережені (Етап 2, крок 7)                                                                  |
-| Порожній `[]` замість контенту                        | ACF/плагін `pavit-acf-bootstrap` не активний на новому сайті, або дані не перенеслись при імпорті SQL                          |
-| Адмінка WP редиректить на старий localhost            | Крок 5 (Better Search Replace) не пройшов повністю — перевірте Dry Run знову                                                   |
-| React білдиться локально, але Vercel падає з помилкою | Дивитись Vercel → Deployments → відкрити білд-лог, зазвичай там точна причина (частіше — забута залежність чи змінна оточення) |
-
----
-
-Дайте знати, чи цей флоу підходить — і чи хочете, щоб я одразу згенерував `vercel.json` з вашим реальним доменом (якщо він уже є), чи почнемо з реєстрації на InfinityFree.
+| Симптом | Причина |
+| --- | --- |
+| Сайт показує резервні тексти, у Network помилка CORS | Адреса сайту не в `CORS_ORIGINS` CMS |
+| Помилка CSP `connect-src` у консолі | `VITE_CMS_URL` не задано в GitHub Variables під час збірки |
+| `404` на `/api/...` | Запис не опубліковано (Publish) або неправильна адреса CMS |
+| CMS «забуває» контент після перезапуску | Використовується SQLite замість PostgreSQL |
